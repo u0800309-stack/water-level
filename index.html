@@ -1,0 +1,1788 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="輸入兩個水位，立刻知道你在哪一階、今天做什麼。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>風控持股定位儀</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1014">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="風控持股定位儀">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Roboto+Mono:wght@500;700&display=swap">
+<style>:root{--bg:#0e1014;--bg-elevated:#1a1d23;--bg-elevated-2:#212429;--bg-elevated-3:#2b2f36;--border:rgba(255,255,255,0.09);--border-strong:rgba(255,255,255,0.17);--text:#f2f3f5;--text-muted:#a2a8b3;--text-faint:#747b88;--gold:#d4af5a;--gold-strong:#f0cd7c;--on-gold:#241a04;--water-a:#2f6fed;--water-b:#38d1e0;--risk:#ef6461;--risk-soft:rgba(239,100,97,0.14);--safe:#3ec98d;--safe-soft:rgba(62,201,141,0.14);--shadow:0 20px 50px -20px rgba(0,0,0,0.6);--radius-lg:20px;--radius-md:14px;--radius-sm:9px;color-scheme:dark}@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f7f3e8;--bg-elevated:#ffffff;--bg-elevated-2:#f1ead6;--bg-elevated-3:#e9e0c6;--border:rgba(124,94,18,0.2);--border-strong:rgba(124,94,18,0.36);--text:#211c10;--text-muted:#5c5640;--text-faint:#8a8367;--gold:#8a6a16;--gold-strong:#6b4f0d;--on-gold:#fdf8ec;--water-a:#1d4ed8;--water-b:#0891b2;--risk:#c73f3c;--risk-soft:rgba(199,63,60,0.1);--safe:#0f8d5f;--safe-soft:rgba(15,141,95,0.1);--shadow:0 20px 50px -24px rgba(90,70,20,0.35);color-scheme:light}}:root[data-theme="light"]{--bg:#f7f3e8;--bg-elevated:#ffffff;--bg-elevated-2:#f1ead6;--bg-elevated-3:#e9e0c6;--border:rgba(124,94,18,0.2);--border-strong:rgba(124,94,18,0.36);--text:#211c10;--text-muted:#5c5640;--text-faint:#8a8367;--gold:#8a6a16;--gold-strong:#6b4f0d;--on-gold:#fdf8ec;--water-a:#1d4ed8;--water-b:#0891b2;--risk:#c73f3c;--risk-soft:rgba(199,63,60,0.1);--safe:#0f8d5f;--safe-soft:rgba(15,141,95,0.1);--shadow:0 20px 50px -24px rgba(90,70,20,0.35);color-scheme:light}*{box-sizing:border-box}html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:0.01ms !important;transition-duration:0.01ms !important}}body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}.num{font-family:"Roboto Mono","Noto Sans TC",monospace;font-variant-numeric:tabular-nums;font-weight:700}h1,h2,h3{font-family:"Noto Serif TC","Songti TC",serif;text-wrap:balance;letter-spacing:0.01em;margin:0}a{color:inherit}.wrap{max-width:960px;margin:0 auto;padding:0 24px}.wrap-wide{max-width:1180px;margin:0 auto;padding:0 24px}.topnav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}.topnav-inner{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:18px}.topnav-brand{font-family:"Noto Serif TC",serif;font-weight:700;font-size:14px;color:var(--gold-strong);white-space:nowrap;letter-spacing:0.04em}.topnav-steps{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}.topnav-steps::-webkit-scrollbar{display:none}.topnav-step{appearance:none;border:1px solid transparent;background:none;cursor:pointer;color:var(--text-faint);font-size:12.5px;font-family:inherit;font-weight:500;padding:7px 12px;border-radius:999px;white-space:nowrap;transition:color .2s ease,background .2s ease,border-color .2s ease}.topnav-step:hover{color:var(--text)}.topnav-step.active{color:var(--gold-strong);background:var(--bg-elevated-2);border-color:var(--border-strong)}.hero{padding:64px 0 40px;position:relative;overflow:hidden}.hero::before{content:"";position:absolute;inset:-20% -10% auto -10%;height:420px;background:radial-gradient(60% 100% at 30% 0%,color-mix(in srgb,var(--water-a) 22%,transparent),transparent 70%),radial-gradient(50% 100% at 80% 10%,color-mix(in srgb,var(--gold) 16%,transparent),transparent 70%);pointer-events:none}.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold-strong);border:1px solid var(--border-strong);border-radius:999px;padding:6px 14px;margin-bottom:22px}.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--safe)}.hero h1{font-size:clamp(32px,5vw,52px);font-weight:900;line-height:1.25;background:linear-gradient(100deg,var(--text) 30%,var(--gold-strong) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}.hero-sub{margin-top:18px;max-width:56ch;font-size:17px;color:var(--text-muted)}.hero-tag{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap}.pill{font-size:13px;font-weight:500;color:var(--text-muted);border:1px solid var(--border);border-radius:999px;padding:6px 13px;background:var(--bg-elevated)}.pill b{color:var(--text);font-weight:700}section{padding:56px 0;border-top:1px solid var(--border)}.section-head{margin-bottom:34px}.section-kicker{font-size:12.5px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold-strong);margin-bottom:10px}.section-head h2{font-size:clamp(24px,3.4vw,32px);font-weight:700}.section-desc{margin-top:12px;color:var(--text-muted);max-width:62ch;font-size:15.5px}.demo-risk-note{color:var(--gold-strong);font-size:13.5px}.tanks{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.tanks{grid-template-columns:repeat(2,1fr)}.tanks{grid-template-columns:1fr}.tank-card{position:relative;background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px 14px 16px;cursor:pointer;text-align:center;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease,background .25s ease;display:flex;flex-direction:column;align-items:center}.tank-card.is-current{border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 55%,transparent),0 0 24px -6px color-mix(in srgb,var(--gold) 60%,transparent)}.current-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--on-gold);font-size:10.5px;font-weight:700;padding:3px 11px;border-radius:999px;white-space:nowrap;box-shadow:var(--shadow);z-index:2}.tank-card:hover{border-color:var(--border-strong);transform:translateY(-3px)}.tank-card.active{border-color:var(--gold);box-shadow:var(--shadow);background:var(--bg-elevated-2);transform:translateY(-5px)}.tank-index{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"Roboto Mono",monospace;font-weight:700;font-size:12.5px;background:var(--bg-elevated-3);color:var(--text-muted);margin-bottom:10px;transition:background .25s ease,color .25s ease}.tank-card.active .tank-index{background:var(--gold);color:var(--on-gold)}.tank-title{font-family:"Noto Serif TC",serif;font-weight:700;font-size:15.5px;margin-bottom:2px}.tank-subtitle{font-size:11.5px;color:var(--text-faint);margin-bottom:14px;min-height:16px}.tank-visual{position:relative;width:60px;height:190px;border-radius:10px;background:var(--bg-elevated-3);border:1px solid var(--border);overflow:hidden;margin-bottom:14px}.tank-band.is-over,.live-tank-band.is-over{background:color-mix(in srgb,var(--risk) 42%,transparent);border-top:1px dashed var(--risk);border-bottom:1px dashed var(--risk);z-index:2}.tank-band{position:absolute;left:0;right:0;background:var(--safe-soft);border-top:1px dashed var(--safe);border-bottom:1px dashed var(--safe);transition:top .8s cubic-bezier(.2,.8,.2,1),height .8s cubic-bezier(.2,.8,.2,1)}.tank-risk-line{position:absolute;left:0;right:0;height:0;border-top:2px dashed var(--risk);transition:top .8s cubic-bezier(.2,.8,.2,1);z-index:3}.tank-prev-line{position:absolute;left:0;right:0;height:0;border-top:1px dotted var(--text-faint);opacity:.75;transition:top .8s cubic-bezier(.2,.8,.2,1);z-index:3}.tank-prev-line::after{content:attr(data-label);position:absolute;left:3px;top:-14px;font-family:"Roboto Mono",monospace;font-size:8.5px;font-weight:700;color:var(--text-faint);white-space:nowrap}.tank-risk-line::after{content:attr(data-label);position:absolute;right:3px;top:-15px;font-family:"Roboto Mono",monospace;font-size:9px;font-weight:700;color:var(--risk);white-space:nowrap}.tank-fill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,var(--water-b),var(--water-a));transition:height 1s cubic-bezier(.2,.8,.2,1)}.tank-fill::before{content:attr(data-label);position:absolute;top:6px;left:0;right:0;text-align:center;font-family:"Roboto Mono",monospace;font-size:10px;font-weight:700;color:#eef6ff}.tank-card .tank-body,.tank-card .tank-guide-title,.tank-card .tank-guide,.tank-card .tank-cta{display:none}.tank-stat{font-size:11.5px;color:var(--text-faint);margin-bottom:2px}.tank-stat b{font-family:"Roboto Mono",monospace;color:var(--text)}.tank-detail{margin-top:36px;background:var(--bg-elevated);border:1px solid var(--border-strong);border-radius:var(--radius-lg);padding:26px 28px;box-shadow:var(--shadow);display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}.tank-detail{grid-template-columns:1fr}.tank-detail{align-items:start}.detail-guide-title{font-size:11.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--mood,var(--gold-strong));margin:16px 0 9px}.detail-guide li{font-size:13.5px}.tank-detail-hint{margin-top:12px;font-size:12px;color:var(--text-faint)}.tank-detail-badge{font-family:"Roboto Mono",monospace;font-weight:700;font-size:13px;color:var(--gold-strong);border:1px solid var(--border-strong);border-radius:999px;padding:6px 14px;justify-self:start}.tank-detail h3{font-size:19px;margin-bottom:6px}.tank-detail p{color:var(--text-muted);font-size:14.5px;margin:0}.tank-detail .action{color:var(--gold-strong);font-weight:700}.legend{display:flex;flex-wrap:wrap;gap:22px;margin-top:26px;font-size:13px;color:var(--text-muted)}.legend-item{display:flex;align-items:center;gap:8px}.legend-swatch{width:14px;height:14px;border-radius:4px;flex:none}.slider-card{margin-top:20px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px 26px}.slider-card p{margin:0 0 16px;color:var(--text-muted);font-size:14.5px}.slider-row{display:flex;align-items:center;gap:16px}input[type="range"]{-webkit-appearance:none;appearance:none;flex:1;height:6px;border-radius:999px;background:linear-gradient(90deg,var(--gold) 0%,var(--gold) var(--pct,20%),var(--bg-elevated-3) var(--pct,20%),var(--bg-elevated-3) 100%);outline:none}input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--gold-strong);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--border-strong);cursor:pointer}input[type="range"]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--gold-strong);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--border-strong);cursor:pointer}.slider-value{font-family:"Roboto Mono",monospace;font-weight:700;font-size:20px;color:var(--gold-strong);min-width:52px;text-align:right}.slider-out{margin-top:14px;font-size:14.5px;color:var(--text)}.slider-out b{color:var(--gold-strong)}.step{display:grid;grid-template-columns:56px 1fr;gap:20px;margin-bottom:44px}.step:last-child{margin-bottom:0}.step-marker{display:flex;flex-direction:column;align-items:center}.step-num{width:44px;height:44px;border-radius:50%;background:var(--bg-elevated);border:1px solid var(--border-strong);display:flex;align-items:center;justify-content:center;font-family:"Roboto Mono",monospace;font-weight:700;color:var(--gold-strong);font-size:15px;flex:none}.step-line{width:1px;flex:1;background:var(--border);margin-top:10px}.progress-row{display:flex;align-items:center;gap:16px;margin-top:22px;flex-wrap:wrap;background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px 18px}.progress-ring{position:relative;width:52px;height:52px;flex:none}.progress-ring svg{width:100%;height:100%;transform:rotate(-90deg)}.ring-track{fill:none;stroke:var(--bg-elevated-3);stroke-width:4}.ring-bar{fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round;stroke-dasharray:113;stroke-dashoffset:113;transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1)}.progress-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Roboto Mono",monospace;font-size:12px;font-weight:700;color:var(--text)}.progress-text{flex:1;min-width:180px;display:flex;flex-direction:column;gap:2px}.progress-title{font-size:14.5px;font-weight:700;color:var(--text)}.progress-sub{font-size:12.5px;color:var(--text-faint)}.step-num{font-family:"Roboto Mono",monospace;cursor:pointer;position:relative;transition:background .25s ease,color .25s ease,border-color .25s ease,transform .2s ease}.step-num:hover{border-color:var(--gold);transform:scale(1.06)}.step-num.done{background:var(--gold);border-color:var(--gold);color:transparent}.step-num.done::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;color:var(--on-gold);animation:popCheck .38s cubic-bezier(.34,1.6,.64,1)}@keyframes popCheck{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}.step.is-done .step-body h3{color:var(--gold-strong)}.step-body h3{font-size:20px;margin-bottom:6px}.step-body>p{color:var(--text-muted);font-size:15px;margin:0 0 16px}.qa-list{display:flex;flex-direction:column;gap:10px;margin:0 0 16px;padding:0;list-style:none}.qa-item{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--text);background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px}.qa-item .qmark{font-family:"Roboto Mono",monospace;font-weight:700;color:var(--gold-strong);flex:none}.callout{background:var(--bg-elevated-2);border-left:3px solid var(--gold);border-radius:var(--radius-sm);padding:14px 18px;font-size:14.5px;color:var(--text);margin:16px 0}.callout b{color:var(--gold-strong)}.principle-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}.principle-grid{grid-template-columns:1fr}.principle-card{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-md);padding:16px 18px;cursor:pointer;transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease}.principle-card:hover{border-color:var(--border-strong);transform:translateY(-2px)}.principle-card.open{border-color:var(--gold);box-shadow:var(--shadow)}.principle-card h4{display:flex;align-items:center;justify-content:space-between;gap:8px}.p-chev{color:var(--gold-strong);font-size:11px;transition:transform .3s ease}.principle-card.open .p-chev{transform:rotate(180deg)}.p-detail{margin:0;font-size:13px;color:var(--text);line-height:1.75;max-height:0;opacity:0;overflow:hidden;transition:max-height .4s cubic-bezier(.2,.8,.2,1),opacity .3s ease,margin-top .3s ease}.principle-card.open .p-detail{max-height:220px;opacity:1;margin-top:10px}.flow-node{transition:border-color .35s ease,color .35s ease,background .35s ease,transform .35s ease}.flow-node.lit{border-color:var(--gold);color:var(--gold-strong);transform:scale(1.03);box-shadow:0 0 22px -8px color-mix(in srgb,var(--gold) 70%,transparent),var(--shadow)}.flow-arrow{transition:color .35s ease}.flow-arrow.lit{color:var(--gold)}.pre-reveal{opacity:0;transform:translateY(16px)}.pre-reveal.is-revealed{opacity:1;transform:none;transition:opacity .55s ease,transform .6s cubic-bezier(.2,.8,.2,1)}.principle-card.pre-reveal:nth-child(2){transition-delay:.07s}.principle-card.pre-reveal:nth-child(3){transition-delay:.14s}.principle-card.pre-reveal:nth-child(4){transition-delay:.21s}.qa-item.pre-reveal:nth-child(2){transition-delay:.08s}.principle-card .p-num{font-family:"Roboto Mono",monospace;font-weight:700;color:var(--gold-strong);font-size:13px;margin-bottom:6px}.principle-card h4{font-family:"Noto Sans TC",sans-serif;font-size:14.5px;font-weight:700;margin:0 0 6px}.principle-card p{margin:0;font-size:13.5px;color:var(--text-muted)}.microlist{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}.microlist li{display:flex;gap:10px;font-size:14.5px;color:var(--text)}.microlist .mi-num{font-family:"Roboto Mono",monospace;font-weight:700;color:var(--gold-strong);flex:none;width:20px}.flow{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:0}.flow-node{background:var(--bg-elevated);border:1px solid var(--border-strong);border-radius:999px;padding:11px 26px;font-size:14.5px;font-weight:700;color:var(--text);box-shadow:var(--shadow);text-align:center;min-width:220px}.flow-node.final{font-weight:700}.flow-arrow{color:var(--text-faint);font-size:18px;line-height:1;padding:6px 0}.closing{text-align:center;padding:70px 0 90px}.closing-rule{display:flex;align-items:center;gap:16px;color:var(--text-faint);font-size:12px;letter-spacing:0.2em;margin-bottom:26px}.closing-rule::before,.closing-rule::after{content:"";flex:1;height:1px;background:var(--border)}.closing h2{font-size:clamp(22px,3vw,28px);font-weight:700;max-width:32ch;margin:0 auto 14px}.closing p{color:var(--text-muted);font-size:15px;margin:0 0 30px}.btn{appearance:none;border:1px solid var(--gold);background:var(--gold);color:var(--on-gold);font-family:inherit;font-weight:700;font-size:14.5px;padding:12px 26px;border-radius:999px;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -10px color-mix(in srgb,var(--gold) 60%,transparent)}.closing-brand{margin-top:44px;font-size:12px;color:var(--text-faint);letter-spacing:0.08em}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.hcell{display:contents}.hcell-label{display:none}.live-grid{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:start}.live-grid{grid-template-columns:1fr}.live-tank-stage{position:relative;background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px 20px 20px;display:flex;flex-direction:column;align-items:center;gap:16px;--mood:var(--text-faint)}.live-tank-stage::before{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;border:1px solid color-mix(in srgb,var(--mood) 55%,transparent);animation:moodPulse 2.6s ease-in-out infinite}@keyframes moodPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--mood) 30%,transparent)}50%{box-shadow:0 0 30px 3px color-mix(in srgb,var(--mood) 32%,transparent)}}.connect-chip{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;color:var(--text-muted);border:1px solid var(--border);border-radius:999px;padding:5px 12px 5px 10px;align-self:flex-start}.connect-chip .cc-dot{width:7px;height:7px;border-radius:50%;background:var(--text-faint);flex:none}.connect-chip.online{color:var(--safe);border-color:color-mix(in srgb,var(--safe) 40%,var(--border))}.connect-chip.online .cc-dot{background:var(--safe);animation:pulseDot 2s infinite}@keyframes pulseDot{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--safe) 55%,transparent)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}.live-tank-wrap{width:120px;height:270px}.live-tank{position:relative;width:100%;height:100%;border-radius:16px;background:var(--bg-elevated-3);border:1px solid var(--border);overflow:hidden;box-shadow:inset 0 3px 12px rgba(0,0,0,0.28)}.live-tank-band{position:absolute;left:0;right:0;background:var(--safe-soft);border-top:1px dashed var(--safe);border-bottom:1px dashed var(--safe);transition:top .9s cubic-bezier(.2,.8,.2,1),height .9s cubic-bezier(.2,.8,.2,1)}.live-tank-risk{position:absolute;left:0;right:0;height:0;border-top:2px dashed var(--risk);transition:top .9s cubic-bezier(.2,.8,.2,1);z-index:3}.live-tank-risk::after{content:attr(data-label);position:absolute;right:6px;top:-16px;font-family:"Roboto Mono",monospace;font-size:10px;font-weight:700;color:var(--risk)}.live-tank-fill{position:absolute;left:0;right:0;bottom:0;height:0;overflow:visible;background:linear-gradient(180deg,var(--water-b),var(--water-a));transition:height 1.1s cubic-bezier(.2,.8,.2,1)}.wave-layer{position:absolute;left:0;top:-9px;width:200%;height:18px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20'><path d='M0 10 Q25 0 50 10 T100 10 T150 10 T200 10 V20 H0 Z' fill='white' fill-opacity='0.28'/></svg>");background-size:200px 20px;background-repeat:repeat-x;animation:waveMove 4.5s linear infinite}.wave-layer.wave2{top:-5px;opacity:.5;animation-duration:7s;animation-direction:reverse}@keyframes waveMove{from{background-position-x:0}to{background-position-x:-200px}}.bubble{position:absolute;bottom:2px;border-radius:50%;background:rgba(255,255,255,.55);animation:bubbleRise 4s ease-in infinite}@keyframes bubbleRise{0%{transform:translateY(0) scale(1);opacity:.75}100%{transform:translateY(-250px) scale(.5);opacity:0}}.live-readout{display:flex;gap:8px;width:100%}.live-readout-item{flex:1;text-align:center;background:var(--bg-elevated-2);border-radius:10px;padding:8px 4px}.ro-label{display:block;font-size:10px;color:var(--text-faint);margin-bottom:3px}.ro-value{font-size:14.5px}.live-panel{display:flex;flex-direction:column;gap:20px}.live-status-card{position:relative;overflow:hidden;background:var(--bg-elevated);border:1px solid var(--border-strong);border-radius:var(--radius-lg);padding:26px 28px;box-shadow:var(--shadow);--mood:var(--gold)}.live-status-card::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 100% at 0% 0%,color-mix(in srgb,var(--mood) 14%,transparent),transparent 60%)}.live-stage-badge{position:relative;display:inline-flex;align-items:center;gap:6px;font-family:"Roboto Mono",monospace;font-weight:700;font-size:12px;color:var(--mood);border:1px solid color-mix(in srgb,var(--mood) 70%,var(--border-strong));border-radius:999px;padding:5px 13px;margin-bottom:14px}.live-status-card.is-tappable,.live-tank-stage.is-tappable{cursor:pointer;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}.live-tank-stage.is-tappable:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--mood) 60%,var(--border-strong))}.live-tank-hint{flex:0 0 100%;text-align:center;margin-top:2px;font-size:11.5px;font-weight:700;color:var(--mood,var(--gold-strong))}.live-status-card.is-tappable:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--mood) 60%,var(--border-strong))}.live-status-card.is-tappable:active{transform:translateY(0)}.live-status-card h3{position:relative;font-size:21px;margin-bottom:8px}.live-status-card p{position:relative;color:var(--text-muted);font-size:14.5px;margin:0;max-width:54ch}.live-updated{position:relative;margin-top:16px;font-size:12px;color:var(--text-faint)}.live-stage-jump{position:relative;margin-top:10px;display:inline-flex;appearance:none;border:none;background:none;color:var(--gold-strong);font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;padding:0}.live-stage-jump:hover{text-decoration:underline}.live-inputs-card{background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px 24px}.live-inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:end}.live-inputs .btn{grid-column:1 / -1}.live-inputs{grid-template-columns:1fr}.live-field{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--text-muted)}.live-field input{font-family:"Roboto Mono",monospace;font-size:15px;font-weight:700;color:var(--text);background:var(--bg-elevated-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;width:100%}.live-field input:focus{border-color:var(--gold)}.live-field.small{font-size:11.5px}.live-field.small input{font-size:13px;font-weight:500;padding:7px 10px}.signal-line{margin-top:14px;padding:11px 14px;border-radius:var(--radius-sm);font-size:13.5px;line-height:1.7;border-left:3px solid var(--text-faint);background:var(--bg-elevated-2);color:var(--text)}.signal-line.is-wait{border-left-color:var(--safe)}.signal-line.is-add{border-left-color:var(--gold)}.signal-line.is-trim{border-left-color:var(--risk)}.live-advanced{margin-top:16px;font-size:13px;color:var(--text-muted)}.live-advanced summary{cursor:pointer;color:var(--gold-strong);font-weight:500}.live-advanced .adv-note{margin-top:10px;font-size:12.5px;color:var(--text-faint)}.adv-grid{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.adv-grid{grid-template-columns:1fr}.btn-ghost{appearance:none;border:1px solid var(--border-strong);background:transparent;color:var(--text);font-family:inherit;font-weight:700;font-size:13px;padding:9px 16px;border-radius:999px;cursor:pointer;transition:border-color .2s ease,color .2s ease}.btn-ghost:hover{border-color:var(--gold);color:var(--gold-strong)}.holdings-block{margin-top:28px}.holdings-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}.holdings-head h3{font-family:"Noto Sans TC",sans-serif;font-size:15.5px;font-weight:700}.holdings-total{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:16px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px 18px}.holdings-total .live-field{min-width:260px}.holdings-total-out{font-size:12.5px;color:var(--text-muted);padding-bottom:8px}.holdings-total-out b{color:var(--gold-strong);font-family:"Roboto Mono",monospace}.holdings-total-apply{appearance:none;border:1px solid var(--border-strong);background:transparent;color:var(--gold-strong);font-family:inherit;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;cursor:pointer;margin-left:8px}.holdings-total-apply:hover{border-color:var(--gold)}.nextstep-card{margin:20px 0 22px;background:var(--bg-elevated);border:1px solid var(--border-strong);border-radius:var(--radius-lg);padding:22px 24px;box-shadow:var(--shadow);transition:box-shadow .4s ease,border-color .4s ease}.nextstep-card.flash{border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 45%,transparent),var(--shadow)}.nextstep-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.nextstep-eyebrow{font-size:12.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-strong)}.nextstep-stage{font-family:"Roboto Mono",monospace;font-size:12px;font-weight:700;color:var(--text-muted);border:1px solid var(--border);border-radius:999px;padding:4px 12px}.nextstep-list{display:flex;flex-direction:column;gap:10px}.nextstep-item{display:grid;grid-template-columns:10px 1fr auto;gap:14px;align-items:start;background:var(--bg-elevated-2);border-radius:var(--radius-sm);padding:13px 16px}.nextstep-dot{width:9px;height:9px;border-radius:50%;margin-top:6px;background:var(--text-faint)}.nextstep-item.is-action .nextstep-dot{background:var(--gold);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 22%,transparent)}.nextstep-item.is-done .nextstep-dot{background:var(--safe)}.nextstep-item.is-watch .nextstep-dot{background:var(--risk)}.nextstep-title{display:block;font-size:14.5px;font-weight:700;color:var(--text);margin-bottom:3px}.nextstep-item.is-action .nextstep-title{color:var(--gold-strong)}.nextstep-body{display:block;font-size:13.5px;color:var(--text-muted);line-height:1.7}.nextstep-go{appearance:none;border:1px solid var(--border);background:none;color:var(--text-muted);font-family:inherit;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:border-color .2s ease,color .2s ease}.nextstep-go:hover{border-color:var(--gold);color:var(--gold-strong)}.holdings-scroll{overflow-x:auto;padding-bottom:4px}.holdings-grid{min-width:1080px}.holdings-list{display:flex;flex-direction:column;gap:8px}.holdings-empty{font-size:13.5px;color:var(--text-faint);border:1px dashed var(--border);border-radius:var(--radius-sm);padding:16px;text-align:center}.holding-row{display:grid;grid-template-columns:70px 84px minmax(170px,1fr) 62px 76px 84px 84px 104px 66px 104px 76px 34px;gap:10px;align-items:center;background:var(--bg-elevated);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 12px;animation:rowIn .35s ease}@keyframes rowIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.holdings-header{background:none;border:none;padding:4px 12px 2px;animation:none;font-size:11.5px;font-weight:700;color:var(--text-faint);letter-spacing:0.03em}.holdings-header .ta-r{text-align:right}.holding-row input{font-family:"Roboto Mono",monospace;background:var(--bg-elevated-2);border:1px solid var(--border);border-radius:7px;padding:6px 8px;color:var(--text);font-size:13px;width:100%;font-variant-numeric:tabular-nums}.holding-row input.h-name{font-family:"Noto Sans TC",sans-serif}.holding-row input.num-in{text-align:right}.holding-row input:focus{border-color:var(--gold)}.holding-calc{font-family:"Roboto Mono",monospace;font-size:13px;font-variant-numeric:tabular-nums;text-align:right;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.holding-calc.pos{color:var(--safe)}.holding-calc.neg{color:var(--risk)}.holding-calc.strong{color:var(--text);font-weight:700}.holding-tag{justify-self:start;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}.holding-tag.tag-hot{color:var(--gold-strong);background:color-mix(in srgb,var(--gold) 18%,transparent)}.holding-tag.tag-loss{color:var(--risk);background:var(--risk-soft)}.holding-tag.tag-ok{color:var(--text-faint);background:var(--bg-elevated-2)}.holding-del{background:none;border:none;color:var(--text-faint);cursor:pointer;font-size:15px;line-height:1;padding:4px 6px;justify-self:end}.holding-del:hover{color:var(--risk)}.holdings-head-actions{display:flex;gap:10px}.holdings-head.flash h3{color:var(--gold-strong);transition:color .3s ease}.modal-overlay{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .22s ease}.modal-overlay.open{opacity:1;pointer-events:auto}.modal-overlay[hidden]{display:flex}.modal-card{width:100%;max-width:480px;max-height:86vh;overflow:auto;background:var(--bg-elevated);border:1px solid var(--border-strong);border-radius:var(--radius-lg);padding:26px 26px 22px;box-shadow:var(--shadow);transform:translateY(10px) scale(.97);opacity:0;transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .25s ease}.modal-overlay.open .modal-card{transform:translateY(0) scale(1);opacity:1}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.modal-head h3{font-size:19px}.modal-close{background:none;border:1px solid var(--border);color:var(--text-muted);border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:14px;line-height:1;flex:none;transition:border-color .2s ease,color .2s ease}.modal-close:hover{border-color:var(--gold);color:var(--gold-strong)}.modal-desc{font-size:13px;color:var(--text-muted);margin:0 0 14px;line-height:1.6}.modal-desc code{display:block;margin-top:6px;font-family:"Roboto Mono",monospace;font-size:12px;color:var(--gold-strong);background:var(--bg-elevated-2);border-radius:8px;padding:8px 10px;white-space:pre-line}.import-upload{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.file-btn{display:inline-flex;align-items:center;gap:7px;cursor:pointer}.import-upload-hint{font-size:12px;color:var(--text-faint)}.import-divider{display:flex;align-items:center;gap:12px;margin:14px 0 12px;font-size:11.5px;color:var(--text-faint);letter-spacing:0.04em}.import-divider::before,.import-divider::after{content:"";flex:1;height:1px;background:var(--border)}.csv-map{margin-top:14px;padding:14px 16px;background:var(--bg-elevated-2);border:1px solid var(--border);border-radius:var(--radius-sm)}.csv-file-block{padding:12px 0}.csv-file-block + .csv-file-block{border-top:1px solid var(--border)}.csv-file-name{display:flex;align-items:center;gap:8px;font-family:"Roboto Mono",monospace;font-size:12.5px;font-weight:700;color:var(--text);margin-bottom:8px}.csv-file-name .csv-file-count{font-family:"Noto Sans TC",sans-serif;font-weight:500;color:var(--text-faint)}.csv-map-row{display:flex;gap:14px;flex-wrap:wrap}.csv-map-row label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--text-muted);flex:1;min-width:150px}.csv-map-row select{font-family:"Roboto Mono",monospace;font-size:13px;color:var(--text);background:var(--bg-elevated);border:1px solid var(--border);border-radius:8px;padding:8px 10px}.csv-map-preview{margin-top:10px;font-size:12px;color:var(--text-faint);line-height:1.7}.csv-map-preview b{color:var(--gold-strong);font-weight:700}.modal-textarea{width:100%;min-height:120px;resize:vertical;font-family:"Roboto Mono",monospace;font-size:13.5px;color:var(--text);background:var(--bg-elevated-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;line-height:1.6}.modal-textarea:focus{border-color:var(--gold)}.modal-mode{display:flex;gap:18px;margin-top:12px;font-size:12.5px;color:var(--text-muted);flex-wrap:wrap}.modal-mode label{display:flex;align-items:center;gap:6px;cursor:pointer}.modal-preview{margin-top:14px;max-height:180px;overflow:auto;display:flex;flex-direction:column;gap:6px}.preview-row{display:flex;align-items:center;gap:10px;font-size:12.5px;padding:6px 10px;border-radius:8px;background:var(--bg-elevated-2)}.preview-row.invalid{color:var(--text-faint)}.preview-icon{flex:none;font-weight:700}.preview-row.valid .preview-icon{color:var(--safe)}.preview-row.invalid .preview-icon{color:var(--risk)}.preview-ticker{font-family:"Roboto Mono",monospace;font-weight:700;color:var(--text);min-width:70px}.preview-return{font-family:"Roboto Mono",monospace;color:var(--text-muted)}.preview-reason{color:var(--text-faint);font-size:11.5px}.modal-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:18px}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}.stage-card{position:relative;width:100%;max-width:620px;max-height:88vh;overflow:auto;background:var(--bg-elevated);border:1px solid var(--border-strong);border-radius:var(--radius-lg);padding:30px 32px 26px;box-shadow:var(--shadow);opacity:0;transform:translate(var(--from-x,0px),var(--from-y,0px)) scale(.86);transition:transform .42s cubic-bezier(.34,1.4,.64,1),opacity .28s ease}.stage-overlay.open .stage-card{opacity:1;transform:translate(0,0) scale(1)}.stage-close{position:absolute;top:16px;right:16px}.stage-overlay.open .reveal{animation:revealUp .5s both cubic-bezier(.2,.8,.2,1)}.stage-overlay.open .reveal:nth-child(2){animation-delay:.06s}.stage-overlay.open .reveal:nth-child(3){animation-delay:.11s}.stage-overlay.open .reveal:nth-child(4){animation-delay:.16s}.stage-overlay.open .reveal:nth-child(5){animation-delay:.21s}.stage-overlay.open .reveal:nth-child(6){animation-delay:.26s}.stage-overlay.open .reveal:nth-child(7){animation-delay:.31s}@keyframes revealUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}.stage-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.stage-badge{font-family:"Roboto Mono",monospace;font-weight:700;font-size:12px;color:var(--mood,var(--gold-strong));border:1px solid color-mix(in srgb,var(--mood,var(--gold)) 70%,var(--border-strong));border-radius:999px;padding:5px 13px}.stage-here{font-size:11.5px;font-weight:700;color:var(--gold-strong);background:color-mix(in srgb,var(--gold) 16%,transparent);border-radius:999px;padding:5px 12px}.stage-card .stage-title{font-size:clamp(24px,3.4vw,30px);font-weight:700;margin-bottom:6px}.stage-action{font-size:15px;color:var(--mood,var(--gold-strong));font-weight:700;margin:0 0 22px}.stage-grid{display:grid;grid-template-columns:120px 1fr;gap:26px;align-items:start}.stage-grid{grid-template-columns:1fr}.stage-visual{justify-self:center}.stage-visual{display:flex;flex-direction:column;align-items:center;gap:12px}.stage-visual .live-tank{width:110px;height:220px}.stage-visual-stats{font-size:12px;color:var(--text-muted);text-align:center;line-height:1.8}.stage-visual-stats b{font-family:"Roboto Mono",monospace;color:var(--text)}.stage-desc{margin:0 0 20px;font-size:14.5px;color:var(--text-muted);line-height:1.85}.stage-guide-title{font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold-strong);margin-bottom:10px}.stage-guide{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;counter-reset:g}.stage-guide li{counter-increment:g;position:relative;padding-left:28px;font-size:13.5px;color:var(--text);line-height:1.7}.stage-guide li::before{content:counter(g);position:absolute;left:0;top:1px;width:19px;height:19px;border-radius:50%;background:color-mix(in srgb,var(--mood,var(--gold)) 20%,transparent);color:var(--mood,var(--gold-strong));font-family:"Roboto Mono",monospace;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center}.stage-footnote{position:relative;margin:20px 0 0;padding:11px 14px;border-radius:var(--radius-sm);background:var(--bg-elevated-2);color:var(--text-faint);font-size:12px;line-height:1.7}.stage-todo{margin-top:22px;width:100%}.stage-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:22px}.stage-dots{display:flex;gap:7px}.stage-dot{width:8px;height:8px;border-radius:50%;background:var(--bg-elevated-3);border:none;padding:0;cursor:pointer;transition:background .2s ease,transform .2s ease}.stage-dot:hover{background:var(--text-faint)}.stage-dot.on{background:var(--gold);transform:scale(1.35)}.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);z-index:210;background:var(--bg-elevated);border:1px solid var(--safe);color:var(--text);border-radius:999px;padding:11px 22px;font-size:13.5px;font-weight:700;box-shadow:var(--shadow);display:flex;align-items:center;gap:8px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease}.toast.show{opacity:1;transform:translate(-50%,0)}.toast .toast-dot{width:8px;height:8px;border-radius:50%;background:var(--safe);flex:none}.wrap,.wrap-wide{padding:0 16px}section{padding:34px 0}.hero{padding:34px 0 26px}.section-head{margin-bottom:22px}.hero h1{font-size:28px}.hero-sub{font-size:15px}.section-head h2{font-size:21px}.section-desc{font-size:14.5px}input,select,textarea{font-size:16px !important}.topnav-inner{padding:10px 16px;gap:10px}.topnav-brand{font-size:12.5px}.live-grid{gap:18px}.live-tank-stage{flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px;padding:16px}.connect-chip{flex:0 0 100%}.live-tank-wrap{width:84px;height:180px;flex:none}.live-readout{flex:1;flex-direction:column;gap:6px;min-width:0}.live-readout-item{display:flex;align-items:center;justify-content:space-between;padding:8px 12px}.ro-label{margin-bottom:0;font-size:11.5px}.ro-value{font-size:16px}.live-status-card{padding:20px 18px}.live-status-card h3{font-size:19px}.live-inputs-card{padding:18px 16px}.live-inputs{grid-template-columns:1fr 1fr;gap:12px}.live-inputs .live-field:nth-of-type(3){grid-column:1 / -1}.adv-grid{grid-template-columns:1fr}.tanks{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;margin:0 -16px;padding:14px 16px 10px;scrollbar-width:none}.tanks::-webkit-scrollbar{display:none}.tank-card{flex:0 0 74%;scroll-snap-align:center}.tank-detail{margin-top:18px;padding:18px;gap:14px}.holdings-scroll{overflow-x:visible}.holdings-grid{min-width:0}.holdings-header{display:none}.holdings-head{flex-direction:column;align-items:flex-start;gap:10px}.holdings-head-actions{width:100%}.holdings-head-actions .btn-ghost{flex:1;padding:11px 8px;font-size:12.5px}.holdings-total{flex-direction:column;align-items:stretch;gap:10px;padding:14px}.holdings-total .live-field{min-width:0}.holdings-total-out{padding-bottom:0}.holding-row{grid-template-columns:repeat(12,1fr);grid-template-areas:"tag tag tag tag tag tag tag tag tag tag del del" "ticker ticker ticker ticker ticker market market market market market market market" "name name name name name name name name name name name name" "shares shares shares shares avg avg avg avg price price price price" "value value value weight weight weight pnl pnl pnl ret ret ret";gap:10px 8px;padding:14px}.holding-row .holding-tag{grid-area:tag}.holding-row .holding-del{grid-area:del;font-size:18px;padding:2px 4px}.hcell{display:block;grid-area:var(--a);min-width:0}.hcell-label{display:block;font-size:10.5px;color:var(--text-faint);margin-bottom:3px;letter-spacing:0.02em}.holding-row input{padding:9px 10px}.holding-row input.num-in{text-align:left}.holding-calc{text-align:left;font-size:14px;padding-top:2px;display:flex;flex-direction:column-reverse;gap:2px}.holding-calc::before{content:attr(data-label);font-family:"Noto Sans TC",sans-serif;font-size:10.5px;color:var(--text-faint);font-weight:500}.holding-row .h-value{grid-area:value}.holding-row .h-weight{grid-area:weight}.holding-row .h-pnl{grid-area:pnl}.holding-row .h-ret{grid-area:ret}.nextstep-card{padding:18px 16px}.nextstep-item{grid-template-columns:10px 1fr;gap:10px;padding:12px 14px}.nextstep-go{grid-column:2;justify-self:start;margin-top:8px}.nextstep-stage{font-size:11px}.step{grid-template-columns:44px 1fr;gap:14px;margin-bottom:34px}.step-num{width:40px;height:40px;font-size:14px}.step-body h3{font-size:18px}.progress-row{gap:12px;padding:12px 14px}.principle-grid{gap:10px}.flow-node{min-width:0;width:100%;padding:11px 18px}.flow{align-items:stretch}.modal-overlay{padding:0;align-items:flex-end}.stage-card,.modal-card{max-width:none;max-height:92%;border-radius:20px 20px 0 0;padding:24px 18px 20px}.stage-card{transform:translateY(40px) scale(1)}.stage-overlay.open .stage-card{transform:translateY(0) scale(1)}.stage-card .stage-title{font-size:20px}.stage-card{padding:20px 16px 16px}.stage-action{font-size:13.5px;margin-bottom:14px}.stage-visual .live-tank{width:80px;height:136px}.stage-visual-stats{font-size:11.5px;line-height:1.7}.stage-desc{font-size:13px;line-height:1.7;margin-bottom:12px}.stage-guide-title{font-size:11px;margin-bottom:8px}.stage-guide li{font-size:12.5px;padding-left:25px}.stage-footnote{font-size:10.5px;padding:8px 10px;margin-top:12px;line-height:1.55}.stage-todo{margin-top:10px;padding:12px}.stage-guide{gap:7px}.stage-grid{gap:14px}.stage-nav{gap:10px}.stage-nav .btn-ghost{padding:10px 14px;font-size:12.5px}.csv-map-row label{min-width:0;flex:0 0 100%}.modal-actions .btn,.modal-actions .btn-ghost{flex:1;padding:12px}section,.tank-card,.nextstep-card,.step,.holdings-block{scroll-margin-top:68px}.closing{padding:48px 0 60px}.closing h2{font-size:20px}.mtabs{display:none}body.mshell-on{height:100%;min-height:0;overflow:hidden;display:flex;flex-direction:column}body.mshell-on .topnav{position:static;flex:none}body.mshell-on .topnav-steps{display:none}body.mshell-on .topnav-inner{justify-content:space-between;align-items:center}.mscreen-title{font-size:12px;font-weight:700;color:var(--gold-strong);letter-spacing:0.04em;white-space:nowrap}.mscreens{flex:1 1 auto;min-height:0;display:flex;align-items:stretch;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.mscreens::-webkit-scrollbar{display:none}.mscreen{flex:0 0 100%;width:100%;min-width:100%;scroll-snap-align:start;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}body.mshell-on section,body.mshell-on .hero,body.mshell-on .closing{padding:16px 0 22px}body.mshell-on .hero{padding:14px 0 0}body.mshell-on .hero h1{font-size:21px;margin-bottom:0}body.mshell-on .hero .eyebrow,body.mshell-on .hero-sub,body.mshell-on .hero-tag,body.mshell-on .legend,body.mshell-on .demo-risk-note,body.mshell-on #live-status .section-desc,body.mshell-on #workflow .section-desc,body.mshell-on .progress-sub{display:none}body.mshell-on .section-head{margin-bottom:14px}body.mshell-on .section-kicker{margin-bottom:6px}body.mshell-on .section-head h2{font-size:17px;line-height:1.5}body.mshell-on .section-desc{font-size:13px;line-height:1.7}body.mshell-on .mscreen>.holdings-block{padding:18px 16px 26px;margin-top:0}body.mshell-on .mscreen>.closing{padding:26px 0 30px}body.mshell-on .step-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 12px;scrollbar-width:none}body.mshell-on .step-track::-webkit-scrollbar{display:none}body.mshell-on .step-track .step{flex:0 0 90%;scroll-snap-align:center;margin-bottom:0;background:var(--bg-elevated);border:1px solid var(--border);border-radius:16px;padding:16px 14px;max-height:min(calc(var(--screenh,100dvh) - 232px),460px);overflow-y:auto;overscroll-behavior:contain}body.mshell-on .step-track .step{grid-template-columns:34px 1fr;gap:10px}body.mshell-on .step-track .step-body{min-width:0}body.mshell-on .step-track .step-marker{min-width:0}body.mshell-on .step-track .step-num{width:32px;height:32px;font-size:12.5px}body.mshell-on .step-track .step-line{display:none}body.mshell-on .step-track .step .flow-arrow{margin:2px 0}body.mshell-on .live-grid{gap:10px}body.mshell-on .live-panel{gap:12px}body.mshell-on .live-tank-stage{padding:11px;gap:10px}body.mshell-on .live-tank-hint{font-size:11px;margin-top:0}body.mshell-on .live-tank-wrap{width:66px;height:132px}body.mshell-on .connect-chip{padding:6px 10px;font-size:11px}body.mshell-on .live-readout{gap:5px}body.mshell-on .live-readout-item{padding:5px 10px}body.mshell-on .ro-label{font-size:11px}body.mshell-on .ro-value{font-size:15px}body.mshell-on .live-status-card{padding:13px 14px}body.mshell-on .live-status-card h3{font-size:16px;margin-bottom:6px}body.mshell-on .live-status-card p{font-size:12.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}body.mshell-on .live-stage-badge{font-size:11px;padding:4px 11px;margin-bottom:9px}body.mshell-on .live-stage-jump{margin-top:9px;font-size:12px}body.mshell-on .live-updated{font-size:10.5px;margin-top:7px}body.mshell-on .live-inputs-card{padding:11px 12px}body.mshell-on .live-inputs{gap:10px}body.mshell-on .live-field>span{font-size:11px}body.mshell-on .live-advanced summary{font-size:12px}body.mshell-on #tank-section .section-desc{font-size:12.5px;margin-top:8px}body.mshell-on .tanks{padding:14px 16px 6px}body.mshell-on .tank-card{padding:12px 12px 12px}body.mshell-on #tank-section .section-head h2{font-size:15.5px}body.mshell-on #tank-section{padding-top:10px}body.mshell-on .tank-index{width:22px;height:22px;font-size:11.5px;margin-bottom:7px}body.mshell-on .tank-title{font-size:14.5px}body.mshell-on .tank-subtitle{margin-bottom:9px}body.mshell-on .tank-visual{width:62px;height:184px;margin-bottom:10px}body.mshell-on .tanks{align-items:center;height:min(calc(var(--screenh,100dvh) - 150px),600px)}body.mshell-on .tank-card{flex:0 0 86%}body.mshell-on .tank-detail{display:none}body.mshell-on #tank-section .section-desc{display:none}body.mshell-on .tank-card{text-align:left;align-items:stretch}body.mshell-on .tank-card .tank-index{align-self:center}body.mshell-on .tank-card .tank-title,body.mshell-on .tank-card .tank-subtitle,body.mshell-on .tank-card .tank-stat{text-align:center}body.mshell-on .tank-card .tank-visual{align-self:center}body.mshell-on .tank-card .tank-body{display:block;margin:10px 0 14px;font-size:12.5px;line-height:1.75;color:var(--text-muted)}body.mshell-on .tank-card .tank-cta{display:block;margin-top:14px;text-align:center;font-size:12px;font-weight:700;color:var(--mood,var(--gold-strong));border:1px solid color-mix(in srgb,var(--mood,var(--gold)) 55%,var(--border));border-radius:999px;padding:9px 10px}body.mshell-on .tank-card:active .tank-cta{background:color-mix(in srgb,var(--mood,var(--gold)) 16%,transparent)}body.mshell-on .tank-detail h3{font-size:16px}body.mshell-on .tank-detail p{font-size:13px;line-height:1.75}body.mshell-on .detail-guide-title{font-size:10.5px;margin:12px 0 8px}body.mshell-on .detail-guide li{font-size:12.5px;line-height:1.7;padding-left:25px}body.mshell-on .detail-guide{gap:7px}body.mshell-on .tank-detail-hint{margin-top:9px;font-size:11px}body.mshell-on .progress-row{padding:10px 12px}body.mshell-on .progress-title{font-size:13px}body.mshell-on .step-body h3{font-size:16.5px}body.mshell-on .step-body p{font-size:13.5px}body.mshell-on .holdings-head h3{font-size:16px}body.mshell-on #live-status{padding:6px 0 8px}body.mshell-on .hero{padding:6px 0 0}body.mshell-on .hero::before{display:none}body.mshell-on .hero h1{font-size:20px}body.mshell-on .live-inputs .btn{padding:11px 14px}body.mshell-on .live-advanced{margin-top:10px}body.mshell-on #live-status .section-head{margin-bottom:10px}body.mshell-on #live-status .section-head h2{font-size:15.5px}body.mshell-on #workflow .section-head{margin-bottom:10px}body.mshell-on #workflow .section-head h2{font-size:15.5px}body.mshell-on .holdings-block .holdings-total{padding:12px;gap:8px}body.mshell-on .holdings-block .nextstep-card{padding:14px 13px}body.mshell-on .holdings-head{gap:8px}.mtabs{display:flex;flex:none;border-top:1px solid var(--border);background:var(--bg-elevated);padding-bottom:env(safe-area-inset-bottom)}.mtab{position:relative;flex:1;background:none;border:none;cursor:pointer;padding:9px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--text-faint);font-family:inherit;font-size:10.5px;font-weight:700;transition:color .2s ease}.mtab .mtab-ico{font-size:15px;line-height:1}.mtab.on{color:var(--gold-strong)}.mtab.on::before{content:"";position:absolute;top:0;left:22%;right:22%;height:2px;border-radius:0 0 2px 2px;background:var(--gold)}html{height:100%;overflow:hidden}.theme-toggle{appearance:none;border:1px solid var(--border);background:var(--bg-elevated);color:var(--gold-strong);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:14px;line-height:1;flex:none;margin-left:auto;padding:0;display:flex;align-items:center;justify-content:center;transition:border-color .2s ease,transform .2s ease,color .2s ease}.theme-toggle:hover{border-color:var(--gold);transform:scale(1.06)}.theme-toggle:active{transform:scale(0.96)}body.mshell-on.is-device .topnav{padding-top:env(safe-area-inset-top,0px)}body.mshell-on.is-device .mtabs{padding-bottom:max(env(safe-area-inset-bottom,0px),4px)}.mframe{display:flex;flex-direction:column;min-height:0}body.mshell-on .mframe{position:fixed;top:0;left:0;right:0;height:var(--vph,100%);z-index:1;display:flex;flex-direction:column;min-height:0;isolation:isolate}body.mshell-on .mframe>.modal-overlay{position:absolute}body.mshell-on .mframe>.toast{position:absolute;bottom:72px}@media (min-width:900px) and (hover:hover) and (pointer:fine){body.mshell-on:not(.is-device){align-items:center;justify-content:center;padding:20px;background:radial-gradient(70% 55% at 50% 0%,color-mix(in srgb,var(--water-a) 12%,transparent),transparent 70%),radial-gradient(60% 50% at 50% 100%,color-mix(in srgb,var(--gold) 8%,transparent),transparent 70%),var(--bg)}body.mshell-on:not(.is-device) .mframe{position:relative;inset:auto;z-index:auto;height:min(880px,calc(100dvh - 40px));flex:0 0 auto;width:420px;max-width:100%;height:min(880px,calc(100dvh - 40px));border:1px solid var(--border-strong);border-radius:30px;overflow:hidden;background:var(--bg);box-shadow:0 36px 90px -26px rgba(0,0,0,0.7)}}body.mshell-on.is-compact .hero{display:none}body.mshell-on.is-compact #live-status{padding-top:12px}body.mshell-on.is-compact .section-kicker{font-size:10px;margin-bottom:4px}body.mshell-on.is-compact .section-head{margin-bottom:8px}body.mshell-on.is-compact .section-head h2{font-size:14.5px;line-height:1.45}body.mshell-on.is-compact .live-tank-wrap{width:58px;height:112px}body.mshell-on.is-compact .live-tank-stage{padding:9px;gap:9px}body.mshell-on.is-compact .live-readout-item{padding:4px 9px}body.mshell-on.is-compact .ro-value{font-size:14px}body.mshell-on.is-compact .live-status-card{padding:11px 12px}body.mshell-on.is-compact .live-status-card h3{font-size:15px;margin-bottom:4px}body.mshell-on.is-compact .live-status-card p{font-size:12px;-webkit-line-clamp:2}body.mshell-on.is-compact .live-stage-badge{margin-bottom:6px}body.mshell-on.is-compact .live-stage-jump{margin-top:6px}body.mshell-on.is-compact .live-updated{margin-top:5px}body.mshell-on.is-compact .live-inputs-card{padding:8px 11px}body.mshell-on.is-compact .live-grid{gap:8px}body.mshell-on.is-compact #live-status{padding-bottom:6px}body.mshell-on.is-compact .live-inputs{gap:8px}body.mshell-on.is-compact .live-advanced{margin-top:7px}body.mshell-on.is-compact .live-tank-hint{font-size:10.5px}body.mshell-on.is-compact .tank-title{font-size:13.5px}body.mshell-on.is-compact .tank-body{font-size:12px;line-height:1.65}body.mshell-on.is-compact .mtab{padding:7px 2px 8px;font-size:10px}body.mshell-on.is-compact .mtab .mtab-ico{font-size:14px}body.mshell-on.is-tiny .live-tank-wrap{width:52px;height:96px}body.mshell-on.is-tiny .live-status-card p{-webkit-line-clamp:1}body.mshell-on.is-tiny .live-advanced{display:none}body.mshell-on.is-tiny .section-head h2{font-size:13.5px}body.mshell-on.is-tiny .topnav-inner{padding:7px 16px}body.mshell-on.is-tiny .live-tank-hint{display:none}body.mshell-on.is-tiny .progress-row{display:none}body.mshell-on.is-tiny .live-readout-item{padding:3px 8px}body.mshell-on.is-tiny .live-updated{display:none}.holdings-block{display:none !important}#stageTodoBtn{display:none !important}</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="topnav-inner">
+    <span class="topnav-brand">ARK｜方舟運算</span>
+    <div class="topnav-steps" id="topnavSteps">
+      <button class="topnav-step" data-target="#live-status">即時狀態</button>
+      <button class="topnav-step" data-target="#tank-section">水位階段</button>
+      <button class="topnav-step" data-target="#step1">① 判斷調節</button>
+      <button class="topnav-step" data-target="#step2">② 離職倒數</button>
+      <button class="topnav-step" data-target="#step3">③ 虧損原則</button>
+      <button class="topnav-step" data-target="#step4">④ 開始佈局</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="dot"></span>新手教學・互動版</div>
+    <h1>系統風控 × 水位佈局</h1>
+    <p class="hero-sub">用水位管理風險，讓每一次佈局更有節奏。點選下方水位卡片，看懂 5 個水位階段該做什麼；再往下走一遍方舟每天實際操作的完整流程。</p>
+    <div class="hero-tag">
+      <span class="pill">紀律，讓投資走得更遠</span>
+      <span class="pill">共 <b class="num">5</b> 個水位階段</span>
+      <span class="pill">每日 <b class="num">4</b> 個操作步驟</span>
+    </div>
+  </div>
+</header>
+
+<section id="live-status">
+  <div class="wrap-wide">
+    <div class="section-head">
+      <div class="section-kicker">Live・你的水位狀態</div>
+      <h2>輸入兩個水位，告訴你今天該加碼還是調節</h2>
+      <p class="section-desc">輸入目前的持股水位與系統水位，按下「更新狀態」，這個頁面就會記住這筆紀錄——之後每次打開都自動顯示上次的狀態，不用重新輸入。<b>資料只存在你自己的瀏覽器裡</b>，不會上傳，也不會被其他開這個連結的人看到。</p>
+    </div>
+
+    <div class="live-grid">
+      <div class="live-tank-stage" id="liveTankStage">
+        <div class="connect-chip" id="connectChip"><span class="cc-dot"></span>連線中…</div>
+        <div class="live-tank-wrap">
+          <div class="live-tank">
+            <div class="live-tank-band" id="liveBand"></div>
+            <div class="live-tank-risk" id="liveRiskLine" data-label="70%"></div>
+            <div class="live-tank-fill" id="liveFill">
+              <div class="wave-layer wave1"></div>
+              <div class="wave-layer wave2"></div>
+              <div class="bubbles" id="bubbles" style="position:absolute; inset:0;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="live-readout">
+          <div class="live-readout-item"><span class="ro-label">持股水位</span><span class="ro-value num" id="roWater">40%</span></div>
+          <div class="live-readout-item"><span class="ro-label">系統水位</span><span class="ro-value num" id="roTarget">—</span></div>
+          <div class="live-readout-item"><span class="ro-label">差距</span><span class="ro-value num" id="roGap">—</span></div>
+        </div>
+        <div class="live-tank-hint">點水位圖看這個階段的步驟 →</div>
+      </div>
+
+      <div class="live-panel">
+        <div class="live-status-card is-tappable" id="liveStatusCard" role="button" tabindex="0"
+             aria-label="看這個階段的詳細步驟">
+          <div class="live-stage-badge" id="liveStageBadge">—</div>
+          <h3 id="liveStageTitle">尚未設定</h3>
+          <p id="liveStageBody">填入目前的持股水位與系統水位，按下「更新狀態」，這裡就會告訴你今天要加碼、調節還是不動作。</p>
+          <button class="live-stage-jump" id="liveStageMore" type="button">點我看詳細步驟 →</button>
+          <div class="live-updated" id="liveUpdated">尚未儲存過紀錄</div>
+        </div>
+
+        <div class="live-inputs-card">
+          <div class="live-inputs">
+            <label class="live-field">
+              <span>持股水位（目前部位 %）</span>
+              <input type="number" id="inputWater" min="0" max="100" step="0.1" value="40">
+            </label>
+            <label class="live-field">
+              <span>系統水位（系統建議部位 %）</span>
+              <input type="number" id="inputSystemLevel" min="0" max="100" step="0.1" placeholder="選填">
+            </label>
+            <button class="btn" id="saveStatusBtn">更新狀態</button>
+          </div>
+
+          <details class="live-advanced">
+            <summary>進階：判讀門檻設定</summary>
+            <div class="adv-grid">
+              <label class="live-field small"><span>等待區間（與系統水位相差 ± 此值內不動作）</span><input type="number" id="advWait" value="3"></label>
+            </div>
+            <p class="adv-note">判讀規則只有一條：比較「持股水位」與「系統水位」的差距。差距在 ± 等待區間以內就不動作；低於系統水位超過這個範圍就加碼，高於就調節。區間可依自己的操作習慣調整。</p>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <div class="holdings-block">
+      <div class="holdings-head" id="holdingsHead">
+        <h3>個別持股清單（選填）</h3>
+        <div class="holdings-head-actions">
+          <button class="btn-ghost" id="importOpenBtn">⬆ 匯入庫存</button>
+          <button class="btn-ghost" id="addHoldingBtn">＋ 新增一檔</button>
+          <button class="btn-ghost" id="clearHoldingsBtn">🗑 清空清單</button>
+        </div>
+      </div>
+
+      <div class="holdings-total">
+        <label class="live-field small">
+          <span>總資產（含現金，用來算占比與持股水位）</span>
+          <input type="number" id="inputTotalAssets" placeholder="選填，例如 258000">
+        </label>
+        <div class="holdings-total-out" id="holdingsTotalOut">輸入總資產後，這裡會算出總市值與對應的持股水位。</div>
+      </div>
+
+      <div class="nextstep-card" id="nextStepCard">
+        <div class="nextstep-head">
+          <span class="nextstep-eyebrow">下一步該做什麼</span>
+          <span class="nextstep-stage" id="nextStepStage">—</span>
+        </div>
+        <div class="nextstep-list" id="nextStepList"></div>
+      </div>
+
+      <div class="holdings-scroll">
+        <div class="holdings-grid">
+          <div class="holding-row holdings-header">
+            <span>狀態</span><span>代號</span><span>名稱</span><span>市場</span>
+            <span class="ta-r">股數</span><span class="ta-r">均價</span><span class="ta-r">現價</span>
+            <span class="ta-r">市值</span><span class="ta-r">占比</span><span class="ta-r">損益</span><span class="ta-r">損益率</span>
+            <span></span>
+          </div>
+          <div class="holdings-list" id="holdingsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="modal-overlay" id="importOverlay" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="importTitle">
+    <div class="modal-head">
+      <h3 id="importTitle">匯入庫存</h3>
+      <button class="modal-close" id="importCloseBtn" aria-label="關閉">✕</button>
+    </div>
+    <p class="modal-desc">
+      上傳 CSV 檔案，或從庫存對帳單複製貼上——每行一檔，欄位以逗號或 Tab 分隔：<b>代號, 名稱, 市場, 股數, 均價, 現價</b>。市值、占比、損益、損益率會自動幫你算，不用貼。
+      <code>AMD, Advanced Micro Devices Inc, 美國, 72, 537.67, 505.74&#10;00941, 中信上游半導體, 台灣, 12000, 14.2, 13.1</code>
+    </p>
+
+    <div class="import-upload">
+      <label class="btn-ghost file-btn" for="csvFileInput">📄 選擇 CSV 檔案（可多選）</label>
+      <input type="file" id="csvFileInput" accept=".csv,text/csv" multiple hidden>
+      <span class="import-upload-hint" id="csvFileName">尚未選擇檔案</span>
+    </div>
+
+    <div class="csv-map" id="csvMap" hidden></div>
+
+    <div class="import-divider">或直接貼上文字</div>
+
+    <textarea class="modal-textarea" id="importTextarea" placeholder="00988A -29.3&#10;00941 12.5%&#10;00910 -21.7"></textarea>
+    <div class="modal-mode">
+      <label><input type="radio" name="importMode" value="append" checked> 加入目前清單（同代號會更新報酬率）</label>
+      <label><input type="radio" name="importMode" value="replace"> 取代目前清單</label>
+    </div>
+    <div class="modal-preview" id="importPreview"></div>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="importCancelBtn">取消</button>
+      <button class="btn" id="importConfirmBtn" disabled>匯入 0 檔</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="importToast" hidden><span class="toast-dot"></span><span id="importToastText"></span></div>
+
+<section id="tank-section">
+  <div class="wrap-wide">
+    <div class="section-head">
+      <div class="section-kicker">Part 1・五個水位階段</div>
+      <h2>以系統水位 S 為基準，看懂你現在落在哪一段</h2>
+      <p class="section-desc">階段是用「持股水位 ÷ 系統水位」的比例判定的。比例越高，代表可動用的空間越少。點一張卡片看那個階段該做的事。</p>
+      <p class="section-desc demo-risk-note" id="demoRiskNote">下列卡片的基準線已套用你設定的系統水位。</p>
+    </div>
+
+    <div class="tanks" id="tankGrid"></div>
+
+    <div class="tank-detail" id="tankDetail">
+      <div class="tank-detail-badge" id="detailBadge">STAGE 1</div>
+      <div>
+        <h3 id="detailTitle"></h3>
+        <p id="detailBody"></p>
+        <div class="detail-guide-title">這個階段該做的事</div>
+        <ol class="stage-guide detail-guide" id="detailGuide"></ol>
+      </div>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item"><span class="legend-swatch" style="background:var(--risk-soft);border:1px dashed var(--risk);"></span>判讀基準 S（系統水位）</div>
+      <div class="legend-item"><span class="legend-swatch" style="background:linear-gradient(180deg,var(--water-b),var(--water-a));"></span>持股水位 W</div>
+      <div class="legend-item"><span class="legend-swatch" style="background:var(--safe-soft);border:1px dashed var(--safe);"></span>尚未用到的空間</div>
+      <div class="legend-item"><span class="legend-swatch" style="background:color-mix(in srgb,var(--risk) 42%,transparent);border:1px dashed var(--risk);"></span>高於 S 的部分</div>
+    </div>
+  </div>
+</section>
+
+<div class="modal-overlay stage-overlay" id="stageOverlay" hidden>
+  <div class="stage-card" id="stageCard" role="dialog" aria-modal="true" aria-labelledby="stageTitle">
+    <button class="modal-close stage-close" id="stageCloseBtn" aria-label="關閉">✕</button>
+
+    <div class="stage-top reveal">
+      <span class="stage-badge" id="stageBadge">STAGE 1</span>
+      <span class="stage-here" id="stageHere" hidden>● 你目前在這裡</span>
+    </div>
+
+    <h3 class="stage-title reveal" id="stageTitle">低水位</h3>
+    <p class="stage-action reveal" id="stageAction">先等待</p>
+
+    <div class="stage-grid reveal">
+      <div class="stage-visual">
+        <div class="live-tank" id="stageTank">
+          <div class="live-tank-band" id="stageBand"></div>
+          <div class="tank-prev-line" id="stagePrevLine" hidden></div>
+          <div class="live-tank-risk" id="stageRiskLine" data-label=""></div>
+          <div class="live-tank-fill" id="stageFill">
+            <div class="wave-layer wave1"></div>
+            <div class="wave-layer wave2"></div>
+          </div>
+        </div>
+        <div class="stage-visual-stats" id="stageStats"></div>
+      </div>
+      <div class="stage-text">
+        <p class="stage-desc" id="stageDesc"></p>
+        <div class="stage-guide-title">這個階段該做的事</div>
+        <ol class="stage-guide" id="stageGuide"></ol>
+      </div>
+    </div>
+
+    <p class="stage-footnote reveal">依你指定，以 S 同步階段與教學紅線；不把 S 冒充已另行核實的風控上限。階段看 W ÷ S，動作另看 W − S 與 ±3 個百分點，兩者分開。</p>
+
+    <button class="btn stage-todo reveal" id="stageTodoBtn" hidden>看我今天該做什麼 →</button>
+
+    <div class="stage-nav reveal">
+      <button class="btn-ghost" id="stagePrevBtn">← 上一階段</button>
+      <div class="stage-dots" id="stageDots"></div>
+      <button class="btn-ghost" id="stageNextBtn">下一階段 →</button>
+    </div>
+  </div>
+</div>
+
+<section id="workflow">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-kicker">Part 2・方舟完整使用流程</div>
+      <h2>完整戰法的基礎：每天複盤、每天更新、每天依照系統執行</h2>
+      <p class="section-desc">理解水位系統之後，接著走一遍每天實際要做的四件事。<b>點左邊的編號可以打勾</b>，當作今天的執行清單——每天自動重置。</p>
+
+      <div class="progress-row">
+        <div class="progress-ring">
+          <svg viewBox="0 0 44 44" aria-hidden="true">
+            <circle class="ring-track" cx="22" cy="22" r="18"></circle>
+            <circle class="ring-bar" id="progressBar" cx="22" cy="22" r="18"></circle>
+          </svg>
+          <span class="progress-num" id="progressNum">0/4</span>
+        </div>
+        <div class="progress-text">
+          <span class="progress-title" id="progressTitle">今天還沒開始</span>
+          <span class="progress-sub" id="progressSub">依序完成四個步驟，今天的操作就結束了。</span>
+        </div>
+        <button class="btn-ghost" id="resetChecklistBtn">重設今天</button>
+      </div>
+    </div>
+
+    <div class="step" id="step1">
+      <div class="step-marker"><button class="step-num" type="button" data-step="01" aria-pressed="false" title="標記完成">01</button><div class="step-line"></div></div>
+      <div class="step-body">
+        <h3>每天先判斷是否需要調節</h3>
+        <p>每天第一件事情，就是把目前庫存輸入「調節運算機」，接著觀察：</p>
+        <ul class="qa-list">
+          <li class="qa-item"><span class="qmark">Q1</span>目前持股中，位階最過熱的是哪一檔？</li>
+          <li class="qa-item"><span class="qmark">Q2</span>該檔報酬率是否已經超過自己設定的調節標準？</li>
+        </ul>
+        <div class="slider-card">
+          <p>每個人的標準可以不同：有人設定報酬率達 5% 開始調節，也有人設定 20%，這部分依照自己的資金需求與操作習慣決定。拖拉看看不同門檻的意義——</p>
+          <div class="slider-row">
+            <input type="range" id="thresholdSlider" min="5" max="30" step="1" value="5">
+            <div class="slider-value" id="thresholdValue">5%</div>
+          </div>
+          <div class="slider-out" id="thresholdOut"></div>
+        </div>
+        <div class="callout"><b>重點：</b>每天第一件事，先確認今天有沒有需要調節，而且只選最過熱的那一檔。</div>
+      </div>
+    </div>
+
+    <div class="step" id="step2">
+      <div class="step-marker"><button class="step-num" type="button" data-step="02" aria-pressed="false" title="標記完成">02</button><div class="step-line"></div></div>
+      <div class="step-body">
+        <h3>更新離職倒數</h3>
+        <p>完成調節決策後，將今天的最新報酬輸入「離職倒數運算機」，觀察兩件事情：</p>
+        <ul class="qa-list">
+          <li class="qa-item"><span class="qmark">Q1</span>自己距離可以離職，倒數還有幾天？</li>
+          <li class="qa-item"><span class="qmark">Q2</span>目前每個月可以提領多少錢使用？</li>
+        </ul>
+        <div class="callout">如此一來，投資報酬就不只是一個帳面數字，而是能夠逐步轉化成自己的<b>生活選擇權</b>。</div>
+      </div>
+    </div>
+
+    <div class="step" id="step3">
+      <div class="step-marker"><button class="step-num" type="button" data-step="03" aria-pressed="false" title="標記完成">03</button><div class="step-line"></div></div>
+      <div class="step-body">
+        <h3>未實現虧損如何處理</h3>
+        <p>請特別注意：經典戰法沒有「正打負」的做法，不要把調節與虧損處理混在一起。如果某個庫存目前未實現報酬為負，依照以下原則處理：</p>
+        <div class="principle-grid">
+          <div class="principle-card"><div class="p-num">01</div><h4>先等待<span class="p-chev">▾</span></h4><p>等待產業與個股行情自然發展，不因短期虧損隨意破壞策略。</p><p class="p-detail">短期虧損不是賣出訊號。產業與個股的行情需要時間發展，這時候動手，破壞掉的是策略本身，不是虧損。</p></div>
+          <div class="principle-card"><div class="p-num">02</div><h4>跌得更深，等待價值區出現<span class="p-chev">▾</span></h4><p>當價格進一步下跌、價值提高，系統便可能重新進入價值區，屆時才依照最新的風控、位階與算股結果評估是否加碼。</p><p class="p-detail">價格再往下，價值反而提高。等系統重新把它算進價值區，再依最新的風控、位階與算股結果評估要不要加碼——依系統，不是依跌幅。</p></div>
+          <div class="principle-card"><div class="p-num">03</div><h4>配息立即回買<span class="p-chev">▾</span></h4><p>如果持股有配息，領到股息後，就將股息依照策略重新投入。</p><p class="p-detail">領到的股息不要留在帳上變成閒置現金。依策略重新投入，讓部位維持在系統計算出來的位置。</p></div>
+          <div class="principle-card"><div class="p-num">04</div><h4>離開價值區，就停止佈局<span class="p-chev">▾</span></h4><p>一旦標的離開價值區，就不要再繼續投入，這就是部位控制。</p><p class="p-detail">標的一旦離開價值區就停止投入，這就是部位控制。時間拉長，表現好的部位會自然放大，不如預期的會愈縮愈小。</p></div>
+        </div>
+        <div class="callout">隨著時間拉長，產業正確、資金正確、表現更好的部位會逐漸放大；當初不如預期的部位，占整體資產的比例則會愈來愈小，最後縮小到幾乎可以忽略。</div>
+      </div>
+    </div>
+
+    <div class="step" id="step4">
+      <div class="step-marker"><button class="step-num" type="button" data-step="04" aria-pressed="false" title="標記完成">04</button></div>
+      <div class="step-body">
+        <h3>開始今天的佈局</h3>
+        <p>理解以上原則後，再進入每日佈局階段：</p>
+        <ol class="microlist">
+          <li><span class="mi-num">1.</span>將自選清單更新為當日最新清單。</li>
+          <li><span class="mi-num">2.</span>確認清單中的 <span class="num">10</span> 檔標的。</li>
+          <li><span class="mi-num">3.</span>將風控數據更新至最新。</li>
+          <li><span class="mi-num">4.</span>按下「位階算股數」。</li>
+          <li><span class="mi-num">5.</span>依照系統計算的股數掛單。</li>
+          <li><span class="mi-num">6.</span>完成後，今天的操作就結束。</li>
+        </ol>
+        <p style="margin-top:16px;">不要在盤中反覆猜測，也不要自行加入額外情緒與判斷。每天只要照順序完成：</p>
+        <div class="flow">
+          <div class="flow-node" data-flow="01">先判斷調節</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-node" data-flow="02">更新離職倒數</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-node" data-flow="03">更新清單與風控</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-node" data-flow="03">位階算股</div>
+          <div class="flow-arrow">↓</div>
+          <div class="flow-node final" data-flow="04">掛單完成</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="closing">
+  <div class="wrap">
+    <div class="closing-rule">END</div>
+    <h2>以上，就是位階戰法完整的方舟做法。</h2>
+    <p>水位不是限制你，而是保護你。</p>
+    <button class="btn" onclick="document.getElementById('tank-section').scrollIntoView({behavior:'smooth'})">回到水位系統，再看一次</button>
+    <div class="closing-brand">方舟運算｜投資，走向更好的生活</div>
+  </div>
+</div>
+
+<script>
+(function(){
+var slider = document.getElementById('thresholdSlider');
+var sliderValue = document.getElementById('thresholdValue');
+var sliderOut = document.getElementById('thresholdOut');
+function updateSlider(){
+var v = slider.value;
+sliderValue.textContent = v + '%';
+slider.style.setProperty('--pct', ((v-5)/(30-5)*100) + '%');
+sliderOut.innerHTML = '設定完成：位階最過熱的持股，報酬率達 <b>' + v + '%</b> 就啟動調節；未達 ' + v + '% 前，先維持觀察、不出手。';
+}
+slider.addEventListener('input', updateSlider);
+updateSlider();
+var steps = Array.prototype.slice.call(document.querySelectorAll('.topnav-step'));
+var targets = steps.map(function(btn){ return document.querySelector(btn.getAttribute('data-target')); });
+steps.forEach(function(btn){
+btn.addEventListener('click', function(){
+document.querySelector(btn.getAttribute('data-target')).scrollIntoView({behavior:'smooth', block:'start'});
+});
+});
+function onScroll(){
+var pos = window.scrollY + 120;
+var current = 0;
+targets.forEach(function(t, i){ if (t && t.offsetTop <= pos) current = i; });
+steps.forEach(function(btn, i){ btn.classList.toggle('active', i===current); });
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+var stepButtons = Array.prototype.slice.call(document.querySelectorAll('.step-num[data-step]'));
+var flowNodes = Array.prototype.slice.call(document.querySelectorAll('.flow-node[data-flow]'));
+var flowArrows = Array.prototype.slice.call(document.querySelectorAll('.flow-arrow'));
+var progressBar = document.getElementById('progressBar');
+var doneSteps = {};
+function todayKey(){
+var d = new Date();
+return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+}
+function paintChecklist(){
+var count = 0;
+stepButtons.forEach(function(btn){
+var on = !!doneSteps[btn.getAttribute('data-step')];
+if (on) count++;
+btn.classList.toggle('done', on);
+btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+var step = btn.closest('.step');
+if (step) step.classList.toggle('is-done', on);
+});
+flowNodes.forEach(function(node){
+node.classList.toggle('lit', !!doneSteps[node.getAttribute('data-flow')]);
+});
+flowArrows.forEach(function(arrow, i){
+var prev = flowNodes[i];
+arrow.classList.toggle('lit', prev && prev.classList.contains('lit'));
+});
+var CIRC = 113;
+progressBar.style.strokeDashoffset = CIRC - (CIRC * count / 4);
+document.getElementById('progressNum').textContent = count + '/4';
+var titles = ['今天還沒開始', '開始了，繼續往下走', '一半了，保持節奏', '剩最後一步', '今天的操作結束了'];
+document.getElementById('progressTitle').textContent = titles[count];
+document.getElementById('progressSub').textContent = count === 4
+? '四個步驟都完成，不用再回頭看盤——這就是紀律。'
+: '依序完成四個步驟，今天的操作就結束了。';
+if (typeof window.saveChecklist === 'function') window.saveChecklist(todayKey(), doneSteps);
+}
+stepButtons.forEach(function(btn){
+btn.addEventListener('click', function(){
+var k = btn.getAttribute('data-step');
+doneSteps[k] = !doneSteps[k];
+paintChecklist();
+});
+});
+document.getElementById('resetChecklistBtn').addEventListener('click', function(){
+doneSteps = {};
+paintChecklist();
+});
+window.loadChecklist = function(date, done){
+doneSteps = (date === todayKey() && done) ? done : {};
+paintChecklist();
+};
+paintChecklist();
+Array.prototype.forEach.call(document.querySelectorAll('.principle-card'), function(card){
+card.setAttribute('role', 'button');
+card.setAttribute('tabindex', '0');
+var toggle = function(){ card.classList.toggle('open'); };
+card.addEventListener('click', toggle);
+card.addEventListener('keydown', function(e){
+if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); }
+});
+});
+(function(){
+var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (reduce || !('IntersectionObserver' in window)) return;   // leave content plainly visible
+var targets = Array.prototype.slice.call(document.querySelectorAll(
+'#workflow .section-head, .step, .qa-item, .callout, .slider-card, .principle-card, .flow-node, ' +
+'.holdings-block, .nextstep-card, .closing h2, .closing p, .closing .btn'
+));
+targets.forEach(function(el){ el.classList.add('pre-reveal'); });
+var io = new IntersectionObserver(function(entries){
+entries.forEach(function(e){
+if (e.isIntersecting){ e.target.classList.add('is-revealed'); io.unobserve(e.target); }
+});
+}, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+targets.forEach(function(el){ io.observe(el); });
+setTimeout(function(){ targets.forEach(function(el){ el.classList.add('is-revealed'); }); }, 2600);
+})();
+})();
+</script>
+
+<script>
+(function(){
+var STORE_KEY = 'ark-water-level-v1';
+function storeLoad(){
+try {
+var raw = window.localStorage.getItem(STORE_KEY);
+return raw ? JSON.parse(raw) : null;
+} catch (e){ return null; }
+}
+function storeSave(){
+try { window.localStorage.setItem(STORE_KEY, JSON.stringify(state)); return true; }
+catch (e){ return false; }   // private window / storage blocked
+}
+var lastWater = null, lastTarget = null;
+var state = {
+water: 40, waitBand: 3, prevSystemLevel: null,
+systemLevel: null, totalAssets: null,
+holdings: [], updatedAt: null
+};
+var el = {
+connectChip: document.getElementById('connectChip'),
+liveTankStage: document.getElementById('liveTankStage'),
+liveBand: document.getElementById('liveBand'),
+liveRiskLine: document.getElementById('liveRiskLine'),
+liveFill: document.getElementById('liveFill'),
+bubbles: document.getElementById('bubbles'),
+roWater: document.getElementById('roWater'),
+roTarget: document.getElementById('roTarget'),
+roGap: document.getElementById('roGap'),
+liveStatusCard: document.getElementById('liveStatusCard'),
+liveStageBadge: document.getElementById('liveStageBadge'),
+liveStageTitle: document.getElementById('liveStageTitle'),
+liveStageBody: document.getElementById('liveStageBody'),
+liveUpdated: document.getElementById('liveUpdated'),
+inputWater: document.getElementById('inputWater'),
+inputSystemLevel: document.getElementById('inputSystemLevel'),
+advWait: document.getElementById('advWait'),
+saveStatusBtn: document.getElementById('saveStatusBtn'),
+holdingsList: document.getElementById('holdingsList'),
+addHoldingBtn: document.getElementById('addHoldingBtn'),
+clearHoldingsBtn: document.getElementById('clearHoldingsBtn'),
+inputTotalAssets: document.getElementById('inputTotalAssets'),
+holdingsTotalOut: document.getElementById('holdingsTotalOut')
+};
+function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+function moodVar(kind){
+return kind === 'wait' ? 'var(--safe)' : kind === 'add' ? 'var(--gold)' : 'var(--risk)';
+}
+function classify(s){
+var band = s.waitBand || 3;
+if (s.systemLevel == null){
+return { kind:'none', title:'尚未設定系統水位', action:'',
+body:'填入「系統水位」——也就是系統算出來你現在該持有的比例——這裡就會告訴你今天要加碼、調節還是不動作。',
+diff:null, band:band };
+}
+var diff = s.water - s.systemLevel;
+var mag = Math.abs(diff);
+var c = { diff:diff, band:band };
+if (mag <= band){
+c.kind = 'wait'; c.title = '等待'; c.action = '今天不動作';
+c.body = '持股水位 ' + s.water + '% 與系統水位 ' + s.systemLevel + '% 相差 ' + mag.toFixed(0) +
+' 個百分點，落在 ±' + band + ' 的等待區間內。今天什麼都不用做，照常更新資料就好。';
+} else if (diff < 0){
+c.kind = 'add'; c.title = '加碼'; c.action = '補到系統水位';
+c.body = '持股水位 ' + s.water + '% 低於系統水位 ' + s.systemLevel + '%，差了 ' + mag.toFixed(0) +
+' 個百分點，超出 ±' + band + ' 的等待區間。依位階算股數把部位補上來。';
+} else {
+c.kind = 'trim'; c.title = '調節'; c.action = '降回系統水位';
+c.body = '持股水位 ' + s.water + '% 高於系統水位 ' + s.systemLevel + '%，多了 ' + mag.toFixed(0) +
+' 個百分點，超出 ±' + band + ' 的等待區間。調節掉多出來的部位，一天只處理最過熱的一檔。';
+}
+c.signal = { kind:c.kind, text:c.body };
+c.stage = stageOf(s.water, s.systemLevel, s.prevSystemLevel);
+return c;
+}
+var STAGE_DEFS = [
+{ title:'低水位',   sub:'先等待',            mood:'safe'    },
+{ title:'水位回升', sub:'分批進場',          mood:'safe'    },
+{ title:'接近風控', sub:'保持耐心、等待',    mood:'caution' },
+{ title:'水位上升', sub:'積極布局、分批獲利', mood:'safe'    },
+{ title:'水位下降', sub:'調節布局、降低風險', mood:'danger'  }
+];
+function stageOf(W, S, prevS){
+if (S == null || S <= 0) return null;
+var ratio = W / S * 100;
+var idx;
+if (ratio > 100) idx = 4;
+else if (ratio <= 35) idx = 0;
+else if (ratio >= 80) idx = 2;
+else if (prevS != null && S > prevS) idx = 3;
+else idx = 1;
+return { idx:idx, ratio:ratio, title:STAGE_DEFS[idx].title,
+sub:STAGE_DEFS[idx].sub, mood:STAGE_DEFS[idx].mood };
+}
+function tweenNumber(target, from, to, suffix, duration){
+suffix = suffix || '%'; duration = duration || 700;
+var start = null;
+function step(ts){
+if (start === null) start = ts;
+var t = Math.min(1, (ts - start) / duration);
+var eased = 1 - Math.pow(1 - t, 3);
+target.textContent = Math.round(from + (to - from) * eased) + suffix;
+if (t < 1) requestAnimationFrame(step);
+}
+requestAnimationFrame(step);
+}
+function formatRelative(iso){
+if (!iso) return '尚未儲存過紀錄';
+var diffMs = Date.now() - new Date(iso).getTime();
+var min = Math.floor(diffMs / 60000);
+if (min < 1) return '剛剛更新';
+if (min < 60) return min + ' 分鐘前更新';
+var hr = Math.floor(min / 60);
+if (hr < 24) return hr + ' 小時前更新';
+var day = Math.floor(hr / 24);
+return day + ' 天前更新';
+}
+function setConnectChip(online, updatedAt){
+el.connectChip.classList.toggle('online', online);
+el.connectChip.innerHTML = '<span class="cc-dot"></span>' + (online ? '已儲存在這台裝置・' + formatRelative(updatedAt) : '尚未儲存・目前為示範數值');
+}
+function render(s){
+var c = classify(s);
+var mood = moodVar(c.kind);
+var hasTarget = (s.systemLevel != null);
+el.liveFill.style.height = s.water + '%';
+if (hasTarget){
+el.liveRiskLine.style.display = 'block';
+el.liveRiskLine.style.top = (100 - s.systemLevel) + '%';
+el.liveRiskLine.setAttribute('data-label', s.systemLevel + '%');
+} else {
+el.liveRiskLine.style.display = 'none';
+}
+if (hasTarget && c.kind !== 'wait'){
+var lo = Math.min(s.water, s.systemLevel), hi = Math.max(s.water, s.systemLevel);
+el.liveBand.style.display = 'block';
+el.liveBand.classList.toggle('is-over', c.kind === 'trim');
+el.liveBand.style.top = (100 - hi) + '%';
+el.liveBand.style.height = (hi - lo) + '%';
+} else {
+el.liveBand.style.display = 'none';
+}
+el.liveTankStage.style.setProperty('--mood', mood);
+el.liveStatusCard.style.setProperty('--mood', mood);
+el.liveStageBadge.textContent = hasTarget && c.stage ? ('STAGE ' + (c.stage.idx + 1) + '　' + c.stage.title) : '—';
+el.liveStatusCard.dataset.stage = (hasTarget && c.stage) ? String(c.stage.idx) : '';
+var moreBtn = document.getElementById('liveStageMore');
+if (moreBtn) moreBtn.textContent = (hasTarget && c.stage) ? '點我看詳細步驟 →' : '先填系統水位，就能看詳細步驟';
+el.liveStageTitle.textContent = hasTarget ? (c.title + '　—　' + c.action) : c.title;
+el.liveStageBody.textContent = c.body;
+el.liveUpdated.textContent = formatRelative(s.updatedAt);
+if (typeof window.syncStages === 'function'){
+window.syncStages(s.systemLevel, c.stage ? c.stage.idx : null, hasTarget ? s.water : null);
+}
+tweenNumber(el.roWater, lastWater == null ? s.water : lastWater, s.water, '%');
+if (hasTarget){
+tweenNumber(el.roTarget, lastTarget == null ? s.systemLevel : lastTarget, s.systemLevel, '%');
+el.roGap.textContent = (c.diff > 0 ? '+' : '') + c.diff.toFixed(0);
+lastTarget = s.systemLevel;
+} else {
+el.roTarget.textContent = '—';
+el.roGap.textContent = '—';
+}
+lastWater = s.water;
+}
+function buildBubbles(){
+for (var i = 0; i < 6; i++){
+var b = document.createElement('span');
+b.className = 'bubble';
+var size = 3 + Math.random() * 4;
+b.style.width = size + 'px';
+b.style.height = size + 'px';
+b.style.left = (10 + Math.random() * 80) + '%';
+b.style.animationDelay = (Math.random() * 4) + 's';
+b.style.animationDuration = (3 + Math.random() * 3) + 's';
+el.bubbles.appendChild(b);
+}
+}
+function currentThreshold(){
+var slider = document.getElementById('thresholdSlider');
+return slider ? Number(slider.value) : 5;
+}
+function esc(v){
+return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+}
+function numOrNull(v){
+var n = parseFloat(v);
+return isNaN(n) ? null : n;
+}
+function fmtMoney(v){
+return (v < 0 ? '-' : '') + '$' + Math.abs(Math.round(v)).toLocaleString('en-US');
+}
+function rowMetrics(row){
+var shares = numOrNull(row.querySelector('.h-shares').value);
+var avg = numOrNull(row.querySelector('.h-avg').value);
+var price = numOrNull(row.querySelector('.h-price').value);
+var value = (shares != null && price != null) ? shares * price : null;
+var pnl = (shares != null && avg != null && price != null) ? (price - avg) * shares : null;
+var ret = (avg != null && price != null && avg !== 0) ? (price - avg) / avg * 100 : null;
+if (ret == null){
+var fallback = numOrNull(row.dataset.returnPct);
+if (fallback != null) ret = fallback;
+}
+return { shares: shares, avg: avg, price: price, value: value, pnl: pnl, ret: ret };
+}
+function refreshHoldings(){
+var rows = Array.prototype.slice.call(el.holdingsList.querySelectorAll('.holding-row'));
+var threshold = currentThreshold();
+var totalAssets = numOrNull(el.inputTotalAssets.value);
+var metrics = rows.map(rowMetrics);
+var totalValue = metrics.reduce(function(sum, m){ return sum + (m.value || 0); }, 0);
+var weightBase = (totalAssets != null && totalAssets > 0) ? totalAssets : totalValue;
+var hotRow = -1, hotVal = -Infinity;
+metrics.forEach(function(m, i){
+if (m.ret != null && m.ret > hotVal){ hotVal = m.ret; hotRow = i; }
+});
+rows.forEach(function(r, i){
+var m = metrics[i];
+var set = function(sel, text, cls){
+var node = r.querySelector(sel);
+if (!node) return;
+node.textContent = text;
+node.className = 'holding-calc ' + sel.slice(1) + (cls ? ' ' + cls : '');
+};
+set('.h-value', m.value == null ? '—' : fmtMoney(m.value), 'strong');
+set('.h-weight', (m.value == null || !weightBase) ? '—' : (m.value / weightBase * 100).toFixed(1) + '%');
+set('.h-pnl', m.pnl == null ? '—' : fmtMoney(m.pnl), m.pnl == null ? '' : (m.pnl < 0 ? 'neg' : 'pos'));
+set('.h-ret', m.ret == null ? '—' : m.ret.toFixed(1) + '%', m.ret == null ? '' : (m.ret < 0 ? 'neg' : 'pos'));
+var tag = r.querySelector('.holding-tag');
+if (m.ret == null){ tag.textContent = '—'; tag.className = 'holding-tag tag-ok'; }
+else if (i === hotRow && m.ret >= threshold){ tag.textContent = '調節'; tag.className = 'holding-tag tag-hot'; }
+else if (m.ret < 0){ tag.textContent = '虧損'; tag.className = 'holding-tag tag-loss'; }
+else { tag.textContent = '觀察'; tag.className = 'holding-tag tag-ok'; }
+});
+if (rows.length === 0){
+el.holdingsTotalOut.textContent = '輸入總資產後，這裡會算出總市值與對應的持股水位。';
+} else if (totalAssets != null && totalAssets > 0){
+var waterPct = totalValue / totalAssets * 100;
+el.holdingsTotalOut.innerHTML = '總市值 <b>' + fmtMoney(totalValue) + '</b>　占總資產 <b>' + waterPct.toFixed(1) +
+'%</b>　＝ 你的持股水位' +
+'<button class="holdings-total-apply" id="applyWaterBtn">套用到上方水位</button>';
+var applyBtn = document.getElementById('applyWaterBtn');
+if (applyBtn) applyBtn.addEventListener('click', function(){
+el.inputWater.value = Math.round(waterPct);
+el.saveStatusBtn.click();
+});
+} else {
+el.holdingsTotalOut.innerHTML = '總市值 <b>' + fmtMoney(totalValue) + '</b>　（填入總資產就能自動換算持股水位）';
+}
+renderNextSteps();
+}
+var refreshHoldingTags = refreshHoldings;
+function liveStateFromInputs(){
+return {
+water: clamp(Math.round((Number(el.inputWater.value) || 0) * 10) / 10, 0, 100),
+waitBand: Number(el.advWait.value) || 3,
+prevSystemLevel: state.prevSystemLevel,
+systemLevel: numOrNull(el.inputSystemLevel.value)
+};
+}
+function renderNextSteps(){
+var rows = Array.prototype.slice.call(el.holdingsList.querySelectorAll('.holding-row'));
+var metrics = rows.map(rowMetrics);
+var threshold = currentThreshold();
+var s = liveStateFromInputs();
+var c = classify(s);
+var totalAssets = numOrNull(el.inputTotalAssets.value);
+var totalValue = metrics.reduce(function(sum, m){ return sum + (m.value || 0); }, 0);
+var named = rows.map(function(r, i){
+return { ticker: r.querySelector('.h-ticker').value.trim() || '（未命名）', ret: metrics[i].ret };
+}).filter(function(h){ return h.ret != null; });
+var items = [];
+if (c.signal){
+items.push({
+kind: c.signal.kind === 'wait' ? 'done' : 'action',
+title: c.signal.kind === 'wait' ? '今天不用動作' : (c.signal.kind === 'add' ? '今天要加碼' : '今天要調節'),
+target: null, body: c.signal.text
+});
+}
+if (totalAssets != null && totalAssets > 0 && totalValue > 0){
+var computed = Math.round(totalValue / totalAssets * 100);
+if (Math.abs(computed - s.water) >= 1){
+items.push({ kind:'action', title:'先把水位對齊庫存', target:null,
+body:'庫存換算出來的持股水位是 ' + computed + '%，跟目前設定的 ' + s.water + '% 不一樣。先按上面的「套用到上方水位」，後面的判斷才會準。' });
+}
+}
+if (named.length === 0){
+items.push({ kind:'todo', title:'① 判斷是否需要調節', target:'#step1',
+body:'清單裡還沒有可以判讀的報酬率，先補上均價與現價，或重新匯入一次庫存。' });
+} else {
+var hottest = named.reduce(function(a, b){ return b.ret > a.ret ? b : a; });
+if (hottest.ret >= threshold){
+items.push({ kind:'action', title:'① 今天要調節：' + hottest.ticker, target:'#step1',
+body:'位階最過熱的是 ' + hottest.ticker + '（' + hottest.ret.toFixed(1) + '%），已經超過你設定的 ' + threshold + '% 調節門檻。今天只調節這一檔，其他不要動。' });
+} else {
+items.push({ kind:'done', title:'① 今天不需要調節', target:'#step1',
+body:'最過熱的是 ' + hottest.ticker + '（' + hottest.ret.toFixed(1) + '%），還沒到 ' + threshold + '% 的調節門檻，今天這一步直接跳過。' });
+}
+}
+items.push({ kind:'todo', title:'② 更新離職倒數', target:'#step2',
+body:'把今天的最新報酬輸入離職倒數運算機，看倒數還有幾天、每個月可以提領多少。' });
+var losers = named.filter(function(h){ return h.ret < 0; });
+if (losers.length){
+var names = losers.slice(0, 4).map(function(h){ return h.ticker; }).join('、') + (losers.length > 4 ? ' 等' : '');
+items.push({ kind:'watch', title:'③ 未實現虧損：' + losers.length + ' 檔', target:'#step3',
+body:names + ' 目前為負報酬。依四原則處理：先等待，跌更深才等價值區出現，配息立即回買，離開價值區就停止佈局——不要跟調節混在一起。' });
+} else if (named.length){
+items.push({ kind:'done', title:'③ 沒有未實現虧損', target:'#step3',
+body:'目前清單裡沒有負報酬的部位，這一步今天不用處理。' });
+}
+items.push({ kind:'action', title:'④ 開始今天的佈局', target:'#step4',
+body:'依序完成：更新自選清單 → 確認 10 檔標的 → 更新最新數據 → 按「位階算股數」→ 依股數掛單。' });
+document.getElementById('nextStepStage').textContent = (s.systemLevel == null)
+? '持股水位 ' + s.water + '%　尚未設定系統水位'
+: (c.stage ? c.stage.title + '　' : '') + c.title + '　W ' + s.water + '% / S ' + s.systemLevel + '%';
+var list = document.getElementById('nextStepList');
+list.innerHTML = '';
+items.forEach(function(it){
+var node = document.createElement('div');
+node.className = 'nextstep-item is-' + it.kind;
+node.innerHTML =
+'<span class="nextstep-dot"></span>' +
+'<span><span class="nextstep-title">' + esc(it.title) + '</span>' +
+'<span class="nextstep-body">' + esc(it.body) + '</span></span>' +
+(it.target ? '<button class="nextstep-go" data-target="' + it.target + '">看說明</button>' : '<span></span>');
+var go = node.querySelector('.nextstep-go');
+if (go) go.addEventListener('click', function(){
+var t = document.querySelector(go.getAttribute('data-target'));
+if (t) t.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block:'center' });
+});
+list.appendChild(node);
+});
+}
+function prefersReducedMotion(){
+return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+function addHoldingRow(h){
+h = h || {};
+var empty = el.holdingsList.querySelector('.holdings-empty');
+if (empty) empty.remove();
+var row = document.createElement('div');
+row.className = 'holding-row';
+if (h.returnPct != null && !isNaN(h.returnPct)) row.dataset.returnPct = h.returnPct;
+function cell(area, label, inner){
+return '<label class="hcell" style="--a:' + area + '"><span class="hcell-label">' + label + '</span>' + inner + '</label>';
+}
+row.innerHTML =
+'<span class="holding-tag tag-ok">—</span>' +
+cell('ticker', '代號', '<input class="h-ticker" placeholder="代號" value="' + esc(h.ticker) + '">') +
+cell('name', '名稱', '<input class="h-name" placeholder="名稱" value="' + esc(h.name) + '">') +
+cell('market', '市場', '<input class="h-market" placeholder="市場" value="' + esc(h.market) + '">') +
+cell('shares', '股數', '<input class="h-shares num-in" type="number" step="1" placeholder="股數" value="' + esc(h.shares) + '">') +
+cell('avg', '均價', '<input class="h-avg num-in" type="number" step="0.01" placeholder="均價" value="' + esc(h.avgPrice) + '">') +
+cell('price', '現價', '<input class="h-price num-in" type="number" step="0.01" placeholder="現價" value="' + esc(h.price) + '">') +
+'<span class="holding-calc strong h-value" data-label="市值">—</span>' +
+'<span class="holding-calc h-weight" data-label="占比">—</span>' +
+'<span class="holding-calc h-pnl" data-label="損益">—</span>' +
+'<span class="holding-calc h-ret" data-label="損益率">—</span>' +
+'<button class="holding-del" aria-label="刪除">✕</button>';
+el.holdingsList.appendChild(row);
+['.h-ticker', '.h-name', '.h-market', '.h-shares', '.h-avg', '.h-price'].forEach(function(sel){
+row.querySelector(sel).addEventListener('input', function(){
+if (sel === '.h-avg' || sel === '.h-price') delete row.dataset.returnPct;
+refreshHoldings();
+});
+});
+row.querySelector('.holding-del').addEventListener('click', function(){ row.remove(); showEmptyIfNeeded(); refreshHoldings(); });
+}
+function showEmptyIfNeeded(){
+if (!el.holdingsList.querySelector('.holding-row')){
+var d = document.createElement('div');
+d.className = 'holdings-empty';
+d.textContent = '尚未輸入任何持股，點右上角「＋ 新增一檔」開始記錄。';
+el.holdingsList.appendChild(d);
+}
+}
+function renderHoldingsToDom(holdings){
+el.holdingsList.innerHTML = '';
+(holdings || []).forEach(function(h){ addHoldingRow(h); });
+showEmptyIfNeeded();
+refreshHoldings();
+}
+function readHoldingsFromDom(){
+return Array.prototype.slice.call(el.holdingsList.querySelectorAll('.holding-row')).map(function(r){
+var m = rowMetrics(r);
+return {
+ticker: r.querySelector('.h-ticker').value.trim(),
+name: r.querySelector('.h-name').value.trim(),
+market: r.querySelector('.h-market').value.trim(),
+shares: m.shares,
+avgPrice: m.avg,
+price: m.price,
+returnPct: m.ret == null ? null : Math.round(m.ret * 100) / 100
+};
+}).filter(function(h){ return h.ticker || h.returnPct != null; });
+}
+el.addHoldingBtn.addEventListener('click', function(){ addHoldingRow({}); refreshHoldings(); });
+el.inputTotalAssets.addEventListener('input', refreshHoldings);
+el.clearHoldingsBtn.addEventListener('click', function(){
+if (!el.holdingsList.querySelector('.holding-row')) return;
+el.holdingsList.innerHTML = '';
+showEmptyIfNeeded();
+refreshHoldings();
+showToast('清單已清空，記得按「更新狀態」存檔');
+});
+var importOverlay = document.getElementById('importOverlay');
+var importTextarea = document.getElementById('importTextarea');
+var importPreview = document.getElementById('importPreview');
+var importConfirmBtn = document.getElementById('importConfirmBtn');
+var importToast = document.getElementById('importToast');
+var importToastText = document.getElementById('importToastText');
+var holdingsHead = document.getElementById('holdingsHead');
+var toastTimer = null;
+function cleanNum(v){
+if (v == null) return null;
+var s = String(v).replace(/[$,%\s＄，]/g, '').replace(/^\+/, '');
+if (s === '' || s === '-') return null;
+var n = parseFloat(s);
+return isNaN(n) ? null : n;
+}
+function parseImportLine(line){
+var raw = line.trim();
+if (!raw) return null;
+var tokens;
+if (raw.indexOf('\t') !== -1) tokens = raw.split('\t').map(function(t){ return t.trim(); });
+else if (/[,;，、]/.test(raw)) tokens = raw.split(/[,;，、]/).map(function(t){ return t.trim(); });
+else tokens = raw.split(/\s+/).filter(Boolean);
+if (tokens.length === 0) return { raw: raw, valid: false, reason: '空白行' };
+var ticker = tokens[0];
+if (!/^[A-Za-z0-9.\-]{1,12}$/.test(ticker)) return { raw: raw, valid: false, reason: '找不到代號' };
+if (tokens.length >= 5){
+var rec = {
+raw: raw, valid: true, ticker: ticker.toUpperCase(),
+name: tokens[1] || '', market: tokens[2] || '',
+shares: cleanNum(tokens[3]), avgPrice: cleanNum(tokens[4]), price: cleanNum(tokens[5])
+};
+if (rec.avgPrice != null && rec.price != null && rec.avgPrice !== 0){
+rec.returnPct = Math.round((rec.price - rec.avgPrice) / rec.avgPrice * 10000) / 100;
+}
+return rec;
+}
+var ret = null;
+tokens.slice(1).forEach(function(tok){
+if (ret === null){
+var m = String(tok).trim().match(/^([+-]?\d+(\.\d+)?)%?$/);
+if (m) ret = parseFloat(m[1]);
+}
+});
+if (ret === null) return { raw: raw, valid: false, reason: '欄位不足，也找不到報酬率', ticker: ticker };
+return { raw: raw, valid: true, ticker: ticker.toUpperCase(), returnPct: ret };
+}
+function renderImportPreview(){
+var lines = importTextarea.value.split('\n');
+var parsed = lines.map(parseImportLine).filter(Boolean);
+importPreview.innerHTML = '';
+parsed.forEach(function(p){
+var row = document.createElement('div');
+row.className = 'preview-row ' + (p.valid ? 'valid' : 'invalid');
+if (p.valid){
+var detail = p.returnPct != null ? (p.returnPct >= 0 ? '+' : '') + p.returnPct.toFixed(1) + '%' : '無報酬率';
+if (p.shares != null && p.price != null) detail += '　' + fmtMoney(p.shares * p.price);
+row.innerHTML = '<span class="preview-icon">✓</span><span class="preview-ticker">' + esc(p.ticker) + '</span>' +
+'<span class="preview-reason">' + esc(p.name || '') + '</span>' +
+'<span class="preview-return">' + detail + '</span>';
+} else {
+row.innerHTML = '<span class="preview-icon">✕</span><span class="preview-ticker">' + esc(p.ticker || p.raw) + '</span><span class="preview-reason">' + p.reason + '</span>';
+}
+importPreview.appendChild(row);
+});
+var validCount = parsed.filter(function(p){ return p.valid; }).length;
+importConfirmBtn.textContent = '匯入 ' + validCount + ' 檔';
+importConfirmBtn.disabled = validCount === 0;
+return parsed.filter(function(p){ return p.valid; });
+}
+function openImportModal(){
+importOverlay.hidden = false;
+requestAnimationFrame(function(){ importOverlay.classList.add('open'); });
+importTextarea.focus();
+renderImportPreview();
+}
+function resetImportModal(){
+csvMap.hidden = true;
+csvMap.innerHTML = '';
+csvFileName.textContent = '尚未選擇檔案';
+csvFileInput.value = '';
+csvFiles = [];
+}
+function closeImportModal(){
+importOverlay.classList.remove('open');
+setTimeout(function(){ importOverlay.hidden = true; resetImportModal(); }, 220);
+}
+var csvFileInput = document.getElementById('csvFileInput');
+var csvFileName = document.getElementById('csvFileName');
+var csvMap = document.getElementById('csvMap');
+var csvFiles = []; // [{ name, rows, hasHeader, colCount, tickerCol, returnCol }]
+async function readFileSmart(file){
+var buf = await file.arrayBuffer();
+var REPLACEMENT_CHAR = String.fromCharCode(0xFFFD);
+var text = new TextDecoder('utf-8', { fatal:false }).decode(buf);
+if (text.indexOf(REPLACEMENT_CHAR) !== -1){
+try {
+var alt = new TextDecoder('big5', { fatal:false }).decode(buf);
+if (alt.indexOf(REPLACEMENT_CHAR) === -1) text = alt;
+} catch (e){ /* big5 decoder unavailable — keep utf-8 best effort */ }
+}
+return text;
+}
+function parseCsvText(text){
+var rows = [], row = [], field = '', inQuotes = false;
+text = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+function endField(){ row.push(field.trim()); field = ''; }
+function endRow(){
+endField();
+if (row.some(function(c){ return c !== ''; })) rows.push(row);
+row = [];
+}
+for (var i = 0; i < text.length; i++){
+var ch = text[i];
+if (inQuotes){
+if (ch === '"'){
+if (text[i + 1] === '"'){ field += '"'; i++; }   // "" escape
+else inQuotes = false;
+} else field += ch;
+} else if (ch === '"'){
+inQuotes = true;
+} else if (ch === ',' || ch === '\t' || ch === ';'){
+endField();
+} else if (ch === '\n'){
+endRow();
+} else field += ch;
+}
+if (field !== '' || row.length) endRow();
+return rows;
+}
+function looksNumeric(s){ return /^[+-]?\d+(\.\d+)?%?$/.test((s || '').trim()); }
+function detectHeader(rows){
+if (rows.length < 2) return false;
+var n0 = rows[0].filter(looksNumeric).length;
+var n1 = rows[1].filter(looksNumeric).length;
+return n0 < n1;
+}
+var CSV_FIELDS = [
+{ key:'ticker',   label:'代號', re:/代號|代碼|股號|ticker|symbol|code/i },
+{ key:'name',     label:'名稱', re:/名稱|公司|商品|name/i },
+{ key:'market',   label:'市場', re:/市場|交易所|market|exchange/i },
+{ key:'shares',   label:'股數', re:/股數|持股|數量|部位|shares|qty|quantity/i },
+{ key:'avgPrice', label:'均價', re:/均價|平均|成本|avg|cost/i },
+{ key:'price',    label:'現價', re:/現價|市價|收盤|最新|price|last|close/i }
+];
+function guessColumns(rows, hasHeader){
+var dataRows = hasHeader ? rows.slice(1) : rows;
+var headerRow = hasHeader ? rows[0] : null;
+var colCount = rows.reduce(function(m, r){ return Math.max(m, r.length); }, 1);
+var map = {}, used = {};
+if (headerRow){
+CSV_FIELDS.forEach(function(f){
+for (var c = 0; c < colCount; c++){
+if (used[c]) continue;
+if (f.re.test(String(headerRow[c] || ''))){ map[f.key] = c; used[c] = true; return; }
+}
+});
+}
+if (map.ticker == null){
+for (var c1 = 0; c1 < colCount; c1++){
+if (used[c1]) continue;
+var hits = dataRows.filter(function(r){ return /^[A-Za-z0-9.\-]{1,12}$/.test((r[c1] || '').trim()); }).length;
+if (hits > dataRows.length / 2){ map.ticker = c1; used[c1] = true; break; }
+}
+if (map.ticker == null){ map.ticker = 0; used[0] = true; }
+}
+CSV_FIELDS.forEach(function(f){ if (map[f.key] == null) map[f.key] = -1; });
+return { map: map, colCount: colCount };
+}
+function colLabel(fileState, idx){
+if (fileState.hasHeader && fileState.rows[0] && fileState.rows[0][idx]) return fileState.rows[0][idx];
+return '欄位 ' + (idx + 1);
+}
+function fileLinesFor(fileState){
+var dataRows = fileState.hasHeader ? fileState.rows.slice(1) : fileState.rows;
+return dataRows.map(function(r){
+return CSV_FIELDS.map(function(f){
+var c = fileState.map[f.key];
+return (c != null && c >= 0) ? String(r[c] == null ? '' : r[c]).trim() : '';
+}).join('\t');
+}).filter(function(line){ return line.replace(/\t/g, '').length > 0; });
+}
+function rebuildFromCsvFiles(){
+var allLines = [];
+csvFiles.forEach(function(fs){ allLines = allLines.concat(fileLinesFor(fs)); });
+importTextarea.value = allLines.join('\n');
+var parsed = renderImportPreview();
+csvFiles.forEach(function(fs){
+var count = fileLinesFor(fs).length;
+var el2 = document.getElementById('csvFileSummary-' + fs.uid);
+if (el2) el2.textContent = count + ' 列';
+});
+return parsed;
+}
+var csvUidCounter = 0;
+function renderCsvMap(){
+csvMap.innerHTML = '';
+csvFiles.forEach(function(fs){
+var block = document.createElement('div');
+block.className = 'csv-file-block';
+var nameRow = document.createElement('div');
+nameRow.className = 'csv-file-name';
+nameRow.innerHTML = '📄 ' + fs.name + ' <span class="csv-file-count" id="csvFileSummary-' + fs.uid + '"></span>';
+block.appendChild(nameRow);
+var mapRow = document.createElement('div');
+mapRow.className = 'csv-map-row';
+CSV_FIELDS.forEach(function(field){
+var lab = document.createElement('label');
+var span = document.createElement('span'); span.textContent = field.label;
+var sel = document.createElement('select');
+var none = document.createElement('option');
+none.value = -1; none.textContent = '（不對應）';
+sel.appendChild(none);
+for (var c = 0; c < fs.colCount; c++){
+var opt = document.createElement('option');
+opt.value = c; opt.textContent = colLabel(fs, c);
+sel.appendChild(opt);
+}
+sel.value = fs.map[field.key] == null ? -1 : fs.map[field.key];
+sel.addEventListener('change', function(){
+fs.map[field.key] = Number(sel.value);
+rebuildFromCsvFiles();
+});
+lab.appendChild(span); lab.appendChild(sel);
+mapRow.appendChild(lab);
+});
+block.appendChild(mapRow);
+csvMap.appendChild(block);
+});
+csvMap.hidden = csvFiles.length === 0;
+rebuildFromCsvFiles();
+}
+csvFileInput.addEventListener('change', async function(e){
+var fileList = Array.prototype.slice.call((e.target.files || []));
+if (fileList.length === 0) return;
+csvFileName.textContent = fileList.length === 1
+? fileList[0].name
+: fileList.length + ' 個檔案：' + fileList.map(function(f){ return f.name; }).join('、');
+var failed = [];
+for (var i = 0; i < fileList.length; i++){
+var file = fileList[i];
+try {
+var text = await readFileSmart(file);
+var rows = parseCsvText(text);
+if (rows.length === 0){ failed.push(file.name + '（空檔案）'); continue; }
+var hasHeader = detectHeader(rows);
+var guess = guessColumns(rows, hasHeader);
+csvFiles.push({
+uid: ++csvUidCounter, name: file.name, rows: rows, hasHeader: hasHeader,
+colCount: guess.colCount, map: guess.map
+});
+} catch (err){
+failed.push(file.name);
+}
+}
+if (failed.length){ showToast('讀取失敗：' + failed.join('、')); }
+renderCsvMap();
+});
+document.getElementById('importOpenBtn').addEventListener('click', openImportModal);
+document.getElementById('importCloseBtn').addEventListener('click', closeImportModal);
+document.getElementById('importCancelBtn').addEventListener('click', closeImportModal);
+importOverlay.addEventListener('click', function(e){ if (e.target === importOverlay) closeImportModal(); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !importOverlay.hidden) closeImportModal(); });
+importTextarea.addEventListener('input', renderImportPreview);
+function showToast(msg){
+importToastText.textContent = msg;
+importToast.hidden = false;
+requestAnimationFrame(function(){ importToast.classList.add('show'); });
+if (toastTimer) clearTimeout(toastTimer);
+toastTimer = setTimeout(function(){
+importToast.classList.remove('show');
+setTimeout(function(){ importToast.hidden = true; }, 250);
+}, 2400);
+}
+importConfirmBtn.addEventListener('click', function(){
+var valid = renderImportPreview();
+if (valid.length === 0) return;
+var mode = document.querySelector('input[name="importMode"]:checked').value;
+if (mode === 'replace'){
+el.holdingsList.innerHTML = '';
+valid.forEach(function(p){ addHoldingRow(p); });
+} else {
+valid.forEach(function(p){
+var rows = Array.prototype.slice.call(el.holdingsList.querySelectorAll('.holding-row'));
+var existing = rows.filter(function(r){ return r.querySelector('.h-ticker').value.trim().toUpperCase() === p.ticker; })[0];
+if (!existing){ addHoldingRow(p); return; }
+var put = function(sel, v){ if (v != null && v !== '') existing.querySelector(sel).value = v; };
+put('.h-name', p.name);
+put('.h-market', p.market);
+put('.h-shares', p.shares);
+put('.h-avg', p.avgPrice);
+put('.h-price', p.price);
+if (p.avgPrice != null && p.price != null) delete existing.dataset.returnPct;
+else if (p.returnPct != null) existing.dataset.returnPct = p.returnPct;
+});
+}
+showEmptyIfNeeded();
+refreshHoldings();
+holdingsHead.classList.add('flash');
+setTimeout(function(){ holdingsHead.classList.remove('flash'); }, 900);
+importTextarea.value = '';
+closeImportModal();
+showToast('已匯入 ' + valid.length + ' 檔持股');
+var nextCard = document.getElementById('nextStepCard');
+setTimeout(function(){
+nextCard.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block:'center' });
+nextCard.classList.add('flash');
+setTimeout(function(){ nextCard.classList.remove('flash'); }, 1800);
+}, 420);
+});
+var sliderEl = document.getElementById('thresholdSlider');
+if (sliderEl) sliderEl.addEventListener('input', refreshHoldingTags);
+(function(){
+var card = el.liveStatusCard;
+if (!card) return;
+function openDetail(){
+var raw = card.dataset.stage;
+if (raw === '' || raw == null){
+el.inputSystemLevel.focus();
+card.classList.add('flash');
+setTimeout(function(){ card.classList.remove('flash'); }, 900);
+return;
+}
+if (typeof window.openStageAt === 'function') window.openStageAt(Number(raw), card);
+}
+var targets = [card, el.liveTankStage];
+targets.forEach(function(t){
+if (!t) return;
+t.classList.add('is-tappable');
+if (t !== card){ t.setAttribute('role','button'); t.setAttribute('tabindex','0');
+t.setAttribute('aria-label','看這個階段的詳細步驟'); }
+t.addEventListener('click', function(e){
+if (e.target.closest('input, select, textarea, a, details, summary')) return;
+var btn = e.target.closest('button');
+if (btn && btn.id !== 'liveStageMore') return;
+openDetail();
+});
+t.addEventListener('keydown', function(e){
+if (e.target !== t) return;
+if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openDetail(); }
+});
+});
+})();
+el.saveStatusBtn.addEventListener('click', function(){
+var water = clamp(Math.round((Number(el.inputWater.value) || 0) * 10) / 10, 0, 100);
+var newSys = numOrNull(el.inputSystemLevel.value);
+state = {
+water: water,
+waitBand: Number(el.advWait.value) || 3,
+prevSystemLevel: (newSys != null && state.systemLevel != null && newSys !== state.systemLevel)
+? state.systemLevel : state.prevSystemLevel,
+systemLevel: numOrNull(el.inputSystemLevel.value),
+totalAssets: numOrNull(el.inputTotalAssets.value),
+holdings: readHoldingsFromDom(),
+updatedAt: new Date().toISOString()
+};
+render(state);
+setConnectChip(storeSave(), state.updatedAt);
+});
+[el.inputWater, el.inputSystemLevel, el.advWait].forEach(function(input){
+input.addEventListener('input', function(){
+renderNextSteps();
+var S = numOrNull(el.inputSystemLevel.value);
+var W = clamp(Math.round((Number(el.inputWater.value) || 0) * 10) / 10, 0, 100);
+var st = (S != null && S > 0) ? stageOf(W, S, state.prevSystemLevel) : null;
+if (typeof window.syncStages === 'function') window.syncStages(S, st ? st.idx : null, st ? W : null);
+});
+});
+if (sliderEl) sliderEl.addEventListener('input', renderNextSteps);
+var checklistTimer = null;
+window.saveChecklist = function(date, done){
+state.checklist = { date: date, done: done };
+if (checklistTimer) clearTimeout(checklistTimer);
+checklistTimer = setTimeout(storeSave, 400);
+};
+function applyChecklistFrom(data){
+var cl = data && data.checklist;
+if (cl && typeof window.loadChecklist === 'function') window.loadChecklist(cl.date, cl.done);
+}
+function applyRemoteState(data){
+state = {
+water: typeof data.water === 'number' ? data.water : state.water,
+waitBand: typeof data.waitBand === 'number' ? data.waitBand : state.waitBand,
+systemLevel: typeof data.systemLevel === 'number' ? data.systemLevel : state.systemLevel,
+prevSystemLevel: typeof data.prevSystemLevel === 'number' ? data.prevSystemLevel : state.prevSystemLevel,
+totalAssets: typeof data.totalAssets === 'number' ? data.totalAssets : state.totalAssets,
+holdings: Array.isArray(data.holdings) ? data.holdings : state.holdings,
+updatedAt: data.updatedAt || state.updatedAt
+};
+el.inputWater.value = state.water;
+el.advWait.value = state.waitBand;
+el.inputSystemLevel.value = state.systemLevel == null ? '' : state.systemLevel;
+if (state.totalAssets != null) el.inputTotalAssets.value = state.totalAssets;
+renderHoldingsToDom(state.holdings);
+render(state);
+}
+buildBubbles();
+renderHoldingsToDom([]);
+render(state);
+setConnectChip(false, null);
+(function initLive(){
+var saved = storeLoad();
+if (!saved){ setConnectChip(false, null); return; }
+applyRemoteState(saved);
+applyChecklistFrom(saved);
+setConnectChip(true, state.updatedAt);
+})();
+})();
+</script>
+
+<script>
+(function(){
+var TEACH = [
+{ ratio:0.280, guide:[
+'每天照樣更新自選清單與風控數據，流程不因沒進場而中斷。',
+'不強迫自己把資金投出去；現金在這個階段也是部位。',
+'等價值區出現、系統給訊號，再依位階算股結果評估分批建立部位。',
+'若有負報酬部位，先檢視持有邏輯與四問，不和進場判斷混在一起。' ] },
+{ ratio:0.570, guide:[
+'開始進場時，一次只投入計畫中的一部分，不一口氣到位。',
+'每一檔買多少，以已核實的位階算股結果評估，不憑感覺加碼。',
+'保留後續布局與生活預備金，讓價格回落時仍有選擇。',
+'每天結束前確認水位，檢查離基準還剩多少空間。' ] },
+{ ratio:0.870, guide:[
+'暫緩新增同因子曝險；剩下的額度是緩衝，不是必須用完的預算。',
+'把注意力從找標的進場，轉向檢查調節條件與持有邏輯。',
+'新資金先保留，等待水位退開或經核實的風控上限調整。',
+'每天照常判斷調節、更新離職倒數；流程不要停。' ] },
+{ ratio:0.750, guide:[
+'先確認風控上調有效，以及生活與交割資金充足，再評估新空間。',
+'分開兩件事：新增部位與最熱持股的獲利調節，都需要各自符合條件。',
+'股數依已核實的位階算股結果評估，不因行情好就任意放大部位。',
+'每次操作後重算水位，避免一路推到緊貼上限才發現沒有緩衝。' ] },
+{ ratio:1.065, guide:[
+'把超限視為風控檢查訊號，不是恐慌訊號；先核實數字。',
+'優先檢視最熱持股，但不得因最熱就直接賣；還要核對報酬門檻與四問。',
+'調節與虧損處理分開，不能拿獲利去掩蓋虧損部位的論點失效。',
+'調整後重新確認水位、集中度與生活緩衝，再決定是否繼續布局。' ] }
+];
+var DEFS = [
+{ title:'低水位',   sub:'先等待',             mood:'safe'    },
+{ title:'水位回升', sub:'分批進場',           mood:'safe'    },
+{ title:'接近風控', sub:'保持耐心、等待',     mood:'caution' },
+{ title:'水位上升', sub:'積極布局、分批獲利', mood:'safe'    },
+{ title:'水位下降', sub:'調節布局、降低風險', mood:'danger'  }
+];
+function f1(n){ return (Math.round(n * 10) / 10).toFixed(1); }
+function moodColor(m){ return m === 'caution' ? 'var(--gold)' : m === 'danger' ? 'var(--risk)' : 'var(--safe)'; }
+function reduceMotion(){ return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+function buildStages(S, liveIdx, liveW){
+S = (S == null || S <= 0) ? 70 : S;
+var prevS = Math.max(0, S - 10);
+return DEFS.map(function(d, i){
+var isLive = (i === liveIdx && liveW != null);
+var W = isLive ? liveW : S * TEACH[i].ratio;
+var ratio = W / S * 100;
+var head = isLive ? '你的健檢結果：' : '教學情境：';
+var tail;
+if (i === 0) tail = '目前處於低水位，仍有 ' + f1(S - W) + ' 個百分點空間；不需要急著用完預算。';
+else if (i === 1) tail = '位於低水位與接近門檻之間，保留 ' + f1(S - W) + ' 個百分點空間，逐步評估。';
+else if (i === 2) tail = '已達 80% 的接近門檻，剩餘 ' + f1(S - W) + ' 個百分點空間；保持耐心，檢查集中度。';
+else if (i === 3) tail = 'S 由 ' + f1(prevS) + '% 上調至 ' + f1(S) + '%，拉開 ' + f1(S - W) + ' 個百分點空間；重新評估分批布局，不盲目追價。';
+else tail = '已高於 S ' + f1(W - S) + ' 個百分點，優先評估部位與風險；不是自動賣出指令。';
+return {
+title:d.title, sub:d.sub, mood:d.mood, isLive:isLive,
+S:S, W:W, ratio:ratio, prevS:(i === 3 ? prevS : null),
+over:(W > S), guide:TEACH[i].guide,
+body: head + '持股水位 ' + f1(W) + '%，系統水位 S ' + f1(S) + '%，比例 ' + f1(ratio) + '%。' + tail
+};
+});
+}
+var currentS = null, liveIdx = -1, liveW = null;
+var stages = buildStages(70, -1, null);
+var grid = document.getElementById('tankGrid');
+var cards = [];
+DEFS.forEach(function(d, i){
+var card = document.createElement('div');
+card.className = 'tank-card';
+card.setAttribute('role','button'); card.setAttribute('tabindex','0');
+card.innerHTML =
+'<div class="current-badge" hidden>你在這裡</div>' +
+'<div class="tank-index">' + (i + 1) + '</div>' +
+'<div class="tank-title">' + d.title + '</div>' +
+'<div class="tank-subtitle">' + d.sub + '</div>' +
+'<div class="tank-visual">' +
+'<div class="tank-band"></div><div class="tank-prev-line" hidden></div>' +
+'<div class="tank-risk-line"></div><div class="tank-fill"></div>' +
+'</div>' +
+'<div class="tank-stat s-base"></div><div class="tank-stat s-water"></div>' +
+'<p class="tank-body"></p>' +
+'<div class="tank-guide-title">這個階段該做的事</div>' +
+'<ol class="stage-guide tank-guide"></ol>' +
+'<span class="tank-cta">點我看這階段該做的事 →</span>';
+var lastTap = 0;
+function openFromCard(){ activate(i); openStage(i, card); }
+card.addEventListener('click', function(){
+if (Date.now() - lastTap < 600) return;   // 觸控已經開過，別開兩次
+openFromCard();
+});
+var tStart = null;
+card.addEventListener('touchstart', function(e){
+var t = e.touches[0];
+tStart = { x:t.clientX, y:t.clientY, at:Date.now() };
+}, { passive:true });
+card.addEventListener('touchend', function(e){
+if (!tStart) return;
+var t = e.changedTouches[0];
+var moved = Math.abs(t.clientX - tStart.x) + Math.abs(t.clientY - tStart.y);
+var dt = Date.now() - tStart.at;
+tStart = null;
+if (moved < 14 && dt < 700){ lastTap = Date.now(); openFromCard(); }
+}, { passive:true });
+card.addEventListener('keydown', function(e){
+if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); activate(i); openStage(i, card); }
+});
+grid.appendChild(card);
+cards.push({
+card:card, badge:card.querySelector('.current-badge'),
+band:card.querySelector('.tank-band'), prev:card.querySelector('.tank-prev-line'),
+line:card.querySelector('.tank-risk-line'), fill:card.querySelector('.tank-fill'),
+base:card.querySelector('.s-base'), water:card.querySelector('.s-water'),
+body:card.querySelector('.tank-body'), guide:card.querySelector('.tank-guide')
+});
+});
+function paintCards(animate){
+stages.forEach(function(st, i){
+var c = cards[i];
+var top = Math.min(100, Math.max(0, st.S));
+c.line.style.top = (100 - top) + '%';
+c.line.setAttribute('data-label', 'S ' + f1(st.S) + '%');
+if (st.prevS != null){
+c.prev.hidden = false;
+c.prev.style.top = (100 - st.prevS) + '%';
+c.prev.setAttribute('data-label', '前 ' + f1(st.prevS) + '%');
+} else c.prev.hidden = true;
+var lo = Math.min(st.W, st.S), hi = Math.max(st.W, st.S);
+if (hi - lo > 0.5){
+c.band.style.display = 'block';
+c.band.classList.toggle('is-over', st.over);
+c.band.style.top = (100 - hi) + '%';
+c.band.style.height = (hi - lo) + '%';
+} else c.band.style.display = 'none';
+c.fill.setAttribute('data-label', f1(st.W) + '%');
+c.base.innerHTML = '判讀基準 S <b>' + f1(st.S) + '%</b>';
+c.water.innerHTML = (st.isLive ? '實際持股水位 <b>' : '教學持股水位 <b>') + f1(st.W) + '%</b>';
+c.card.style.setProperty('--mood', moodColor(st.mood));
+if (c.body) c.body.textContent = st.body;
+if (c.guide) c.guide.innerHTML = st.guide.map(function(g){
+var d = document.createElement('div'); d.textContent = g; return '<li>' + d.innerHTML + '</li>';
+}).join('');
+if (animate && !reduceMotion()){
+(function(fill, h, n){ requestAnimationFrame(function(){
+setTimeout(function(){ fill.style.height = h + '%'; }, 60 + n * 90); }); })(c.fill, Math.min(100, st.W), i);
+} else c.fill.style.height = Math.min(100, st.W) + '%';
+});
+}
+var detailBadge = document.getElementById('detailBadge');
+var detailTitle = document.getElementById('detailTitle');
+var detailBody  = document.getElementById('detailBody');
+var detailGuide = document.getElementById('detailGuide');
+var detailPanel = document.getElementById('tankDetail');
+var activeIndex = 0;
+function escText(t){ var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+function activate(i){
+activeIndex = i;
+cards.forEach(function(c, j){ c.card.classList.toggle('active', j === i); });
+var st = stages[i];
+detailBadge.textContent = 'STAGE ' + (i + 1);
+detailTitle.innerHTML = st.title + ' <span class="action">— ' + st.sub + '</span>';
+detailBody.textContent = st.body;
+if (detailPanel) detailPanel.style.setProperty('--mood', moodColor(st.mood));
+if (detailGuide){
+detailGuide.innerHTML = st.guide.map(function(g){
+return '<li>' + escText(g) + '</li>';
+}).join('');
+}
+}
+window.openStageAt = function(i, origin){
+if (i == null || i < 0 || i > 4) return;
+activate(i);
+openStage(i, origin || cards[i].card);
+};
+window.syncStages = function(S, idx, W){
+var changed = (S !== currentS) || (idx !== liveIdx) || (W !== liveW);
+currentS = S; liveIdx = (idx == null ? -1 : idx); liveW = W;
+if (!changed) return;
+stages = buildStages(S, liveIdx, liveW);
+paintCards(false);
+activate(liveIdx >= 0 ? liveIdx : activeIndex);
+cards.forEach(function(c, j){
+var on = (j === liveIdx);
+c.card.classList.toggle('is-current', on);
+c.badge.hidden = !on;
+});
+if (liveIdx >= 0 && grid && grid.scrollWidth > grid.clientWidth + 4){
+var cur = cards[liveIdx].card;
+var left = grid.scrollLeft
++ cur.getBoundingClientRect().left - grid.getBoundingClientRect().left
+- (grid.clientWidth - cur.offsetWidth) / 2;
+try { grid.scrollTo({ left:left, behavior: reduceMotion() ? 'auto' : 'smooth' }); }
+catch(e){ grid.scrollLeft = left; }
+}
+var note = document.getElementById('demoRiskNote');
+if (note) note.textContent = (S == null)
+? '填入系統水位後，下列卡片會以你的數值重新換算。'
+: '下列卡片的基準線已套用你設定的系統水位 ' + f1(S) + '%。';
+if (!stageOverlay.hidden && openIdx >= 0) paintStage(openIdx);
+};
+paintCards(true);
+activate(0);
+var stageOverlay = document.getElementById('stageOverlay');
+var stageCard = document.getElementById('stageCard');
+var stageDots = document.getElementById('stageDots');
+var stageFill = document.getElementById('stageFill');
+var openIdx = -1;
+for (var d = 0; d < 5; d++){
+(function(n){
+var dot = document.createElement('button');
+dot.className = 'stage-dot'; dot.type = 'button';
+dot.setAttribute('aria-label', '第 ' + (n + 1) + ' 階段');
+dot.addEventListener('click', function(){ activate(n); paintStage(n); });
+stageDots.appendChild(dot);
+})(d);
+}
+function paintStage(i){
+openIdx = i;
+var st = stages[i];
+stageCard.style.setProperty('--mood', moodColor(st.mood));
+document.getElementById('stageBadge').textContent = 'STAGE ' + (i + 1);
+document.getElementById('stageHere').hidden = !st.isLive;
+document.getElementById('stageTitle').textContent = st.title;
+document.getElementById('stageAction').textContent = st.sub;
+document.getElementById('stageDesc').textContent = st.body;
+var line = document.getElementById('stageRiskLine');
+line.style.top = (100 - Math.min(100, st.S)) + '%';
+line.setAttribute('data-label', '基準 S ' + f1(st.S) + '%');
+var prev = document.getElementById('stagePrevLine');
+if (st.prevS != null){
+prev.hidden = false;
+prev.style.top = (100 - st.prevS) + '%';
+prev.setAttribute('data-label', '前 ' + f1(st.prevS) + '%');
+} else prev.hidden = true;
+var band = document.getElementById('stageBand');
+var lo = Math.min(st.W, st.S), hi = Math.max(st.W, st.S);
+if (hi - lo > 0.5){
+band.style.display = 'block';
+band.classList.toggle('is-over', st.over);
+band.style.top = (100 - hi) + '%';
+band.style.height = (hi - lo) + '%';
+} else band.style.display = 'none';
+stageFill.setAttribute('data-label', f1(st.W) + '%');
+if (reduceMotion()) stageFill.style.height = Math.min(100, st.W) + '%';
+else { stageFill.style.height = '0%'; setTimeout(function(){ stageFill.style.height = Math.min(100, st.W) + '%'; }, 180); }
+document.getElementById('stageStats').innerHTML =
+'判讀基準 S <b>' + f1(st.S) + '%</b><br>' +
+(st.isLive ? '實際持股水位 <b>' : '教學持股水位 <b>') + f1(st.W) + '%</b>';
+var guide = document.getElementById('stageGuide');
+guide.innerHTML = '';
+st.guide.forEach(function(g){ var li = document.createElement('li'); li.textContent = g; guide.appendChild(li); });
+Array.prototype.forEach.call(stageDots.children, function(dot, j){ dot.classList.toggle('on', j === i); });
+document.getElementById('stageTodoBtn').hidden = !st.isLive;
+document.getElementById('stagePrevBtn').disabled = (i === 0);
+document.getElementById('stageNextBtn').disabled = (i === stages.length - 1);
+}
+function openStage(i, originEl){
+if (originEl && !reduceMotion()){
+var r = originEl.getBoundingClientRect();
+stageCard.style.setProperty('--from-x', ((r.left + r.width / 2) - window.innerWidth / 2) * 0.3 + 'px');
+stageCard.style.setProperty('--from-y', ((r.top + r.height / 2) - window.innerHeight / 2) * 0.3 + 'px');
+} else {
+stageCard.style.setProperty('--from-x', '0px');
+stageCard.style.setProperty('--from-y', '0px');
+}
+paintStage(i);
+stageOverlay.hidden = false;
+requestAnimationFrame(function(){ stageOverlay.classList.add('open'); });
+document.getElementById('stageCloseBtn').focus();
+}
+function closeStage(){
+stageOverlay.classList.remove('open');
+setTimeout(function(){ stageOverlay.hidden = true; openIdx = -1; }, 260);
+}
+function stepStage(delta){
+var next = Math.min(stages.length - 1, Math.max(0, openIdx + delta));
+if (next === openIdx) return;
+activate(next); paintStage(next);
+}
+document.getElementById('stageCloseBtn').addEventListener('click', closeStage);
+document.getElementById('stagePrevBtn').addEventListener('click', function(){ stepStage(-1); });
+document.getElementById('stageNextBtn').addEventListener('click', function(){ stepStage(1); });
+stageOverlay.addEventListener('click', function(e){ if (e.target === stageOverlay) closeStage(); });
+document.getElementById('stageTodoBtn').addEventListener('click', function(){
+closeStage();
+setTimeout(function(){
+var card = document.getElementById('nextStepCard');
+if (card) card.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block:'center' });
+}, 280);
+});
+document.addEventListener('keydown', function(e){
+if (stageOverlay.hidden) return;
+if (e.key === 'Escape') closeStage();
+else if (e.key === 'ArrowRight') stepStage(1);
+else if (e.key === 'ArrowLeft') stepStage(-1);
+});
+})();
+</script>
+
+<script>
+/* 手機版 App 外殼：把頁面切成 5 個全螢幕分頁，左右滑動切換，避免長長的上下捲動。 */
+(function(){
+var mq = window.matchMedia('(max-width:640px)');
+var SCREENS = [
+{ label:'狀態', ico:'◉', pick:function(){ return [document.querySelector('.hero'), document.getElementById('live-status')]; } },
+{ label:'階段', ico:'▤', pick:function(){ return [document.getElementById('tank-section')]; } },
+{ label:'流程', ico:'➤', pick:function(){ return [document.getElementById('workflow')]; } },
+{ label:'結語', ico:'★', pick:function(){ return [document.querySelector('.closing')]; } }
+];
+var shell=null, tabs=null, titleEl=null, stepTrack=null, marks=[], mounted=false, curr=-1;
+function mark(node){
+var m = document.createComment('mshell-slot');
+node.parentNode.insertBefore(m, node);
+marks.push({ m:m, node:node });
+}
+function setActive(i){
+if (i === curr || !tabs) return;
+curr = i;
+for (var k=0; k<tabs.children.length; k++){
+tabs.children[k].classList.toggle('on', k === i);
+}
+if (titleEl) titleEl.textContent = SCREENS[i] ? SCREENS[i].label : '';
+}
+function go(i, smooth){
+if (!shell) return;
+var w = shell.clientWidth || 1;
+try {
+shell.scrollTo({ left: i * w, behavior: smooth ? 'smooth' : 'auto' });
+} catch(e){ shell.scrollLeft = i * w; }
+setActive(i);
+}
+function viewportH(){
+var vv = window.visualViewport;
+var h = vv ? vv.height : 0;
+if (!h) h = window.innerHeight || document.documentElement.clientHeight || 0;
+return Math.round(h);
+}
+function fitScreens(){
+if (!shell) return;
+var vh = viewportH();
+if (vh) document.body.style.setProperty('--vph', vh + 'px');
+var ae = document.activeElement;
+var typing = !!(ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName));
+var h = shell.clientHeight || 0;
+if (!h || typing) return;
+document.body.style.setProperty('--screenh', h + 'px');
+document.body.classList.toggle('is-compact', h < 720);
+document.body.classList.toggle('is-tiny', h < 620);
+}
+function onScroll(){
+if (!shell) return;
+var w = shell.clientWidth || 1;
+setActive(Math.max(0, Math.min(SCREENS.length - 1, Math.round(shell.scrollLeft / w))));
+}
+function mount(){
+if (mounted) return;
+var nav = document.querySelector('.topnav');
+shell = document.createElement('div');
+shell.className = 'mscreens';
+shell.id = 'mscreens';
+tabs = document.createElement('nav');
+tabs.className = 'mtabs';
+var picked = SCREENS.map(function(sc){
+return sc.pick().filter(function(n){ return !!n; });
+});
+SCREENS.forEach(function(sc, i){
+var scr = document.createElement('div');
+scr.className = 'mscreen';
+scr.setAttribute('data-i', i);
+picked[i].forEach(function(n){ mark(n); scr.appendChild(n); });
+shell.appendChild(scr);
+var b = document.createElement('button');
+b.type = 'button';
+b.className = 'mtab';
+b.innerHTML = '<span class="mtab-ico">' + sc.ico + '</span><span>' + sc.label + '</span>';
+b.addEventListener('click', function(){ go(i, true); });
+tabs.appendChild(b);
+});
+var frame = document.createElement('div');
+frame.className = 'mframe';
+if (nav){ mark(nav); frame.appendChild(nav); }
+frame.appendChild(shell);
+frame.appendChild(tabs);
+['#importOverlay', '#stageOverlay', '#importToast'].forEach(function(sel){
+var n = document.querySelector(sel);
+if (n){ mark(n); frame.appendChild(n); }
+});
+document.body.appendChild(frame);
+var inner = document.querySelector('.topnav-inner');
+if (inner){
+inner.appendChild(buildThemeToggle());
+titleEl = document.createElement('span');
+titleEl.className = 'mscreen-title';
+inner.appendChild(titleEl);
+}
+var steps = document.querySelectorAll('#workflow .step');
+if (steps.length){
+stepTrack = document.createElement('div');
+stepTrack.className = 'step-track';
+steps[0].parentNode.insertBefore(stepTrack, steps[0]);
+Array.prototype.forEach.call(steps, function(s){ stepTrack.appendChild(s); });
+}
+shell.addEventListener('scroll', onScroll, { passive:true });
+document.body.classList.add('mshell-on');
+mounted = true;
+curr = -1;
+go(0, false);
+fitScreens();
+requestAnimationFrame(fitScreens);
+setTimeout(fitScreens, 400);
+window.addEventListener('resize', fitScreens, { passive:true });
+window.addEventListener('orientationchange', function(){ setTimeout(fitScreens, 320); });
+window.addEventListener('scroll', fitScreens, { passive:true });
+if (window.visualViewport){
+window.visualViewport.addEventListener('resize', fitScreens);
+window.visualViewport.addEventListener('scroll', fitScreens);
+}
+}
+function unmount(){
+if (!mounted) return;
+if (stepTrack && stepTrack.parentNode){
+var p = stepTrack.parentNode;
+while (stepTrack.firstChild) p.insertBefore(stepTrack.firstChild, stepTrack);
+p.removeChild(stepTrack);
+}
+stepTrack = null;
+marks.forEach(function(r){
+if (r.m.parentNode){
+r.m.parentNode.insertBefore(r.node, r.m);
+r.m.parentNode.removeChild(r.m);
+}
+});
+marks = [];
+if (shell && shell.parentNode) shell.parentNode.removeChild(shell);
+if (tabs && tabs.parentNode) tabs.parentNode.removeChild(tabs);
+if (titleEl && titleEl.parentNode) titleEl.parentNode.removeChild(titleEl);
+shell = tabs = titleEl = null;
+document.body.classList.remove('mshell-on');
+mounted = false;
+curr = -1;
+}
+var THEME_KEY = 'ark-theme';
+var themeBtn = null;
+function systemPrefersLight(){
+return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
+}
+function readTheme(){
+var saved = null;
+try { saved = localStorage.getItem(THEME_KEY); } catch(e){}
+if (saved === 'light' || saved === 'dark') return saved;
+return systemPrefersLight() ? 'light' : 'dark';
+}
+function applyTheme(t){
+document.documentElement.setAttribute('data-theme', t);
+var meta = document.querySelector('meta[name="theme-color"]');
+if (meta) meta.setAttribute('content', t === 'light' ? '#f7f3e8' : '#0e1014');
+if (themeBtn){
+themeBtn.textContent = (t === 'light') ? '☾' : '☀';
+themeBtn.setAttribute('aria-label', t === 'light' ? '切換成深色' : '切換成淺色');
+themeBtn.title = t === 'light' ? '切換成深色' : '切換成淺色';
+}
+}
+function buildThemeToggle(){
+themeBtn = document.createElement('button');
+themeBtn.type = 'button';
+themeBtn.className = 'theme-toggle';
+themeBtn.addEventListener('click', function(e){
+e.stopPropagation();
+var next = (document.documentElement.getAttribute('data-theme') === 'light') ? 'dark' : 'light';
+try { localStorage.setItem(THEME_KEY, next); } catch(err){}
+applyTheme(next);
+});
+applyTheme(readTheme());
+return themeBtn;
+}
+function detectDevice(){
+var ua = navigator.userAgent || '';
+var uaMobile = /Android|iPhone|iPod|iPad|Mobile|Silk|Kindle|BlackBerry|Opera Mini|IEMobile/i.test(ua);
+if (navigator.userAgentData && navigator.userAgentData.mobile) uaMobile = true;
+if (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) uaMobile = true;
+var coarse = !!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
+var shortSide = Math.min(screen.width || 9999, screen.height || 9999);
+return uaMobile || (coarse && shortSide <= 900);
+}
+function sync(){
+try { document.body.classList.toggle('is-device', detectDevice()); } catch(e){}
+applyTheme(readTheme());
+mount();
+}
+void unmount;
+window.addEventListener('orientationchange', function(){ setTimeout(function(){ if (mounted) go(curr < 0 ? 0 : curr, false); }, 240); });
+sync();
+})();
+</script>
+</body>
+</html>
