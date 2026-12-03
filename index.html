@@ -637,7 +637,8 @@ window.syncStages(s.systemLevel, c.stage ? c.stage.idx : null, hasTarget ? s.wat
 tweenNumber(el.roWater, lastWater == null ? s.water : lastWater, s.water, '%');
 if (hasTarget){
 tweenNumber(el.roTarget, lastTarget == null ? s.systemLevel : lastTarget, s.systemLevel, '%');
-el.roGap.textContent = (c.diff > 0 ? '+' : '') + c.diff.toFixed(0);
+var gapShown = -c.diff;
+el.roGap.textContent = (gapShown > 0 ? '+' : '') + gapShown.toFixed(0);
 lastTarget = s.systemLevel;
 } else {
 el.roTarget.textContent = '—';
